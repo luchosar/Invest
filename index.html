@@ -675,9 +675,9 @@ li .x:hover{color:var(--no);background:rgba(225,29,72,0.08)}
       <span>Portafolio</span>
       <span id="pCnt" class="px-1.5 py-0.2 rounded-full text-[10.5px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 tabular-nums" hidden>0</span>
     </button>
-    <button class="g" id="n2">
-      <i data-lucide="history" class="w-3.5 h-3.5"></i>
-      <span>Historial</span>
+    <button class="g" id="n4">
+      <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+      <span>Simulación</span>
     </button>
   </nav>
 
@@ -692,55 +692,14 @@ li .x:hover{color:var(--no);background:rgba(225,29,72,0.08)}
   <aside id="cyc"></aside>
   <div class="mc">
     <section class="box tb row">
-      <label>Pequeño %<input type="number" id="s" value="6" min="1" max="50"></label>
-      <label>Mediano %<input type="number" id="m" value="12" min="2" max="80"></label>
-      <label>Grande %<input type="number" id="l" value="25" min="3" max="150"></label>
-      <label>Ciclo
-        <select id="mc">
-          <option value="1">Todos</option>
-          <option value="2" selected>Medianos y grandes</option>
-          <option value="3">Solo grandes</option>
-        </select>
-      </label>
-      <label>Tolerancia (días)<input type="number" id="tol" value="21" min="3" max="90"></label>
-      <label class="ck" title="Ajusta automáticamente la tolerancia de cada ciclo según su dispersión histórica (usando el valor manual como tope)">
-        <input type="checkbox" id="atol" checked>Tol. auto
-      </label>
-      <label>Agrupar (días)<input type="number" id="gap" value="30" min="7" max="90"></label>
-      <label>Mín. años<input type="number" id="ymin" value="3" min="2" max="15"></label>
       <label>Fiabilidad desde<input type="date" id="rf"></label>
       <label>hasta<input type="date" id="rt"></label>
       <button class="g" id="rr">Todo</button>
-      <label>Modo
-        <select id="md">
-          <option value="ext">Extremos</option>
-          <option value="win">Ventanas</option>
-          <option value="op">Operaciones</option>
-        </select>
-      </label>
-      <span id="wopts" style="display:none">
-        <label>Banda %<input type="number" id="bnd" value="5" min="1" max="30"></label>
-        <label>Cobertura %<input type="number" id="cov" value="90" min="50" max="100"></label>
-      </span>
-      <span id="oopts" style="display:none">
+      <span id="oopts" style="display:contents">
         <label>Ventana (días)<input type="number" id="wl" value="15" min="3" max="30"></label>
         <label>Tenencia máx. (días)<input type="number" id="hmx" value="180" min="30" max="365"></label>
         <label>Operaciones<input type="number" id="nop" value="2" min="1" max="3"></label>
       </span>
-      <label class="ck"><input type="checkbox" id="dt" checked>Quitar tendencia</label>
-      <label class="ck"><input type="checkbox" id="lg">Escala log</label>
-      <button id="opt">
-        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-        <span>Buscar mejor fiabilidad</span>
-      </button>
-      <button class="g" id="btnCust">
-        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-indigo-500"></i>
-        <span>Proponer operación</span>
-      </button>
-      <button class="em" id="sh">
-        <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-        <span>Guardar análisis</span>
-      </button>
     </section>
 
     <section class="box cw">
@@ -826,66 +785,55 @@ li .x:hover{color:var(--no);background:rgba(225,29,72,0.08)}
       </div>
     </section>
 
-    <section class="box rc">
-      <div id="now"></div>
-      <div class="row" style="gap:8px">
-        <button class="em" id="svp">
-          <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-          <span>Guardar consejo en Portafolio</span>
-        </button>
-        <button class="g" id="sv">
-          <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-indigo-500"></i>
-          <span>Guardar en notas</span>
-        </button>
-      </div>
-    </section>
   </div>
 </div>
 
 <!-- Vista 3: Portafolio consolidado -->
 <div class="pg" id="pg3" hidden>
   <section class="box">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px">
-      <div>
-        <h2>Consejos de operación guardados</h2>
-        <span class="text-xs text-slate-400">Estrategias y ventanas seleccionadas desde el análisis para seguimiento activo</span>
-      </div>
-      <button class="g sb" id="cpAdv" hidden>Copiar consejos</button>
-    </div>
-    <div id="pc"></div>
-  </section>
-  <section class="box">
     <div class="row" style="justify-content:space-between;margin-bottom:6px">
       <h2>Mapa anual del portafolio</h2>
-      <span class="text-xs text-slate-400">Ventanas estacionales mensuales por activo y consejo guardado</span>
+<span class="text-xs text-slate-400">Meses de compra (C) y venta (V) por empresa</span>
     </div>
     <div id="pm"></div>
   </section>
   <section class="box">
     <div class="row" style="justify-content:space-between;margin-bottom:6px">
       <h2>Operaciones por fecha</h2>
-      <span class="text-xs text-slate-400">Ordenadas por proximidad en el calendario</span>
+<span class="text-xs text-slate-400">Tocá una columna para ordenar</span><button class="g sb" id="cpAdv" hidden>Copiar operaciones</button>
     </div>
     <div id="pt"></div>
   </section>
 </div>
 
-<!-- Vista 2: Historial y Notas -->
-<div class="pg" id="pg2" hidden>
+<!-- Vista 4: Simulación de portafolio -->
+<div class="pg" id="pg4" hidden>
   <section class="box">
-    <h2>Historial de análisis</h2>
-    <ul id="hist"></ul>
-    <p id="hm" class="sm mu"></p>
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div>
+        <h2>Simulación de portafolio</h2>
+        <span class="text-xs text-slate-400">Combiná las operaciones guardadas y mirá cómo se comportan año a año</span>
+      </div>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <label>Capital inicial<input type="number" id="simCap" value="10000" min="0" step="100" style="width:120px"></label>
+        <label>Combinación
+          <select id="simMode">
+            <option value="sim">Simultáneas (cada una con su %)</option>
+            <option value="seq">Secuenciales (reinvierto todo)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="simPick"></div>
   </section>
   <section class="box">
-    <h2>Notas guardadas</h2>
-    <ul id="notes"></ul>
-    <div class="row" style="margin-top:10px">
-      <button class="g" id="cp">
-        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-        <span>Copiar todas</span>
-      </button>
-    </div>
+    <h2>Ocupación a lo largo del año</h2>
+    <span class="text-xs text-slate-400">Porcentaje del capital invertido en cada mes, según la fecha típica de compra y venta</span>
+    <div id="simOcc" style="margin-top:8px"></div>
+  </section>
+  <section class="box">
+    <h2>Resultado de la simulación</h2>
+    <div id="simRes"></div>
   </section>
 </div>
 
@@ -906,7 +854,7 @@ li .x:hover{color:var(--no);background:rgba(225,29,72,0.08)}
 <script>
 // Constantes y utilidades de fecha y matemática circular
 const $=id=>document.getElementById(id),DAY=864e5,YR=365.25;
-let P=null,R=null,N=[],C=[],TAGS={},HL=null,SZ={pin:new Set(),hovYr:null,hovD:null,curves:[],yFirst:null,yLast:null};
+let P=null,R=null,C=[],TAGS={},HL=null,SZ={pin:new Set(),hovYr:null,hovD:null,curves:[],yFirst:null,yLast:null};
 let CUST=[],CUST_OPEN=false,CUST_DRAFT={bDay:15,bMonth:3,sDay:15,sMonth:7,tol:7};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fd=t=>{const d=new Date(t);return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()};
@@ -1044,15 +992,10 @@ function at(t){
 const PCc=["var(--no)","#d97706","#e11d48"],VCc=["var(--ac)","#10b981","#0284c7"];
 const pal=k=>(k.kind==="v"?VCc:PCc)[k.i],nm=k=>(k.kind==="v"?"Valle ":"Pico ")+(k.i+1),lv=a=>a==null?"sin validar":a>=.68?"alta":a>=.52?"media":"baja";
 function cfg(){
-  return{
-    m:+$("m").value/100,l:+$("l").value/100,mc:+$("mc").value,tol:+$("tol").value,atol:$("atol").checked,
-    mode:$("md").value,wl:Math.max(3,+$("wl").value||15),hmx:Math.max(30,+$("hmx").value||180),
-    nop:Math.min(3,Math.max(1,+$("nop").value||2)),bnd:(+$("bnd").value||5)/100,cov:(+$("cov").value||90)/100,
-    gap:+$("gap").value,ymin:Math.max(2,+$("ymin").value),
-    rf:$("rf").value?Date.parse($("rf").value):-Infinity,rt:$("rt").value?Date.parse($("rt").value)+DAY-1:Infinity
-  };
+  return{mode:"op",wl:Math.max(3,+$("wl").value||15),hmx:Math.max(30,+$("hmx").value||180),
+    nop:Math.min(3,Math.max(1,+$("nop").value||2)),
+    rf:$("rf").value?Date.parse($("rf").value):-Infinity,rt:$("rt").value?Date.parse($("rt").value)+DAY-1:Infinity};
 }
-
 // Destendenciado causal (ventana retrospectiva de 252 ruedas sin usar datos futuros)
 function prep(dt){
   const lg=P.map(p=>Math.log(p.v));let y=lg;
@@ -1067,7 +1010,7 @@ function prep(dt){
       return x-(pre[i+1]-pre[i+1-252])/252;
     });
   }
-  const ex=zigzag(y,Math.log(1+(+$("s").value)/100));
+  const ex=zigzag(y,Math.log(1+(6)/100));
   ex.forEach((e,j)=>{
     const d=[j>0?Math.abs(y[e.i]-y[ex[j-1].i]):0,j<ex.length-1?Math.abs(y[e.i]-y[ex[j+1].i]):0];
     e.sw=Math.exp(Math.max(...d))-1;e.t=P[e.i].t;e.d=doy(e.t);e.yr=new Date(e.t).getUTCFullYear();
@@ -1103,101 +1046,8 @@ function tradeStats(t1,t2,yr){
   return{ret,mdd,alpha:ret-bhRet,t1,t2,p1:b,p2:s2};
 }
 
-function analyze(ex0,c){
-  const ex=ex0.map(e=>({...e}));ex.y=ex0.y;ex.forEach(e=>e.c=e.sw>=c.l?3:e.sw>=c.m?2:1);
-  const{tol,atol,gap:gp,ymin,rf,rt,mc:minC}=c,first=P[0].t,last=P[P.length-1].t,y0=new Date(first).getUTCFullYear(),y1=new Date(last).getUTCFullYear();
-  const maxSpan=gp*1.75;
-  const clusterize=(list,refYr)=>{
-    const ps=list.slice().sort((a,b)=>a.d-b.d),gr=[];
-    ps.forEach(e=>{
-      const l=gr[gr.length-1];
-      if(l&&e.d-l[l.length-1].d<=gp&&e.d-l[0].d<=maxSpan)l.push(e);
-      else gr.push([e]);
-    });
-    if(gr.length>1&&gr[0][0].d+YR-gr[gr.length-1].at(-1).d<=gp&&(gr[0].at(-1).d+YR-gr[gr.length-1][0].d)<=maxSpan){
-      const z=gr.pop();gr[0]=z.concat(gr[0]);
-    }
-    return gr.map(a=>{
-      const by={};a.forEach(e=>{if(!by[e.yr]||e.sw>by[e.yr].sw)by[e.yr]=e});
-      const en=Object.values(by).sort((p,q)=>p.yr-q.yr);
-      const st=cmw(en,e=>e.d,refYr,tol);
-      return{en,c:st,sw:en.reduce((s,e)=>s+e.sw,0)/en.length};
-    });
-  };
-  const mkc=kind=>{
-    const ps=ex.filter(e=>e.k===kind&&e.c>=minC);
-    const cl=clusterize(ps,y1).filter(k=>k.en.length>=ymin)
-      .sort((a,b)=>(b.en.length*(0.7+0.3*b.c.r)+b.c.str*0.8)-(a.en.length*(0.7+0.3*a.c.r)+a.c.str*0.8)||b.sw-a.sw)
-      .slice(0,3).sort((a,b)=>a.c.m-b.c.m);
-    cl.forEach((k,i)=>{k.kind=kind;k.i=i;k.tol=autoTol(k.c.sd,tol,atol);k.en.forEach(e=>e.cl=i)});
-    return{ps,cl};
-  };
-  const PK=mkc("p"),VL=mkc("v"),W=c.mode==="win",Y=ex0.y;
-  if(W)[PK,VL].forEach(Z=>{Z.ps.forEach(e=>e.ry=Math.exp(Y[e.i]));Z.cl.forEach(k=>{
-    k.en.forEach(e=>{const[a,b]=wnd(Y,e.i,e.k,c.bnd,c.cov);e.ia=a;e.ib=b;e.wa=P[a].t;e.wb=P[b].t;e.ws=doy(e.wa);e.we=doy(e.wb)});
-    k.ws=cmw(k.en,e=>e.ws,y1,tol).m;k.we=cmw(k.en,e=>e.we,y1,tol).m;k.len=md(k.we-k.ws)})});
-
-  const test=(k,ps,allPkPs)=>{
-    k.bt=[];
-    for(let yr=y0;yr<=y1;yr++){
-      const cutT=Date.UTC(yr,0,1);
-      const prSeed=k.en.filter(e=>e.yr<yr&&e.t<cutT);
-      if(prSeed.length<3)continue;
-      const seedMean=cmw(prSeed,e=>e.d,yr-1,tol).m;
-      const byYr={};
-      ps.forEach(e=>{if(e.yr<yr&&e.t<cutT&&Math.abs(cd(e.d,seedMean))<=gp*1.25){if(!byYr[e.yr]||e.sw>byYr[e.yr].sw)byYr[e.yr]=e}});
-      const pr=Object.values(byYr).sort((a,b)=>a.yr-b.yr);
-      if(pr.length<3)continue;
-
-      const prStat=cmw(pr,e=>e.d,yr-1,tol);
-      const ytol=autoTol(prStat.sd,tol,atol);
-      let pd,pt,tE=0,m=null,cv=null,hit=false,yb=null;
-      if(W){
-        const s=cmw(pr,e=>e.ws!=null?e.ws:e.d,yr-1,ytol).m,eMean=cmw(pr,e=>e.we!=null?e.we:e.d,yr-1,ytol).m,ln=md(eMean-s);
-        pd=md(s+ln/2);pt=Date.UTC(yr,0,0)+Math.round(s)*DAY;tE=pt+Math.round(ln)*DAY;
-        if(pt-ytol*DAY<first||tE+ytol*DAY>last||pt<rf||tE>rt)continue;
-        m=ps.reduce((b,e)=>e.t>=pt-ytol*DAY&&e.t<=tE+ytol*DAY&&(!b||(k.kind==="p"?e.ry>b.ry:e.ry<b.ry))?e:b,null);
-        if(m){let n=0,ok=0;for(let j=lb(pt);j<=lb(tE)&&j<P.length;j++){n++;const r=Math.exp(Y[j]);if(k.kind==="p"?r>=m.ry*(1-c.bnd):r<=m.ry*(1+c.bnd))ok++}cv=n?ok/n:0;hit=cv>=c.cov}
-      }else{
-        pd=prStat.m;pt=Date.UTC(yr,0,0)+Math.round(pd)*DAY;
-        if(pt-ytol*DAY<first||pt+ytol*DAY>last||pt<rf||pt>rt)continue;
-        const q=ps.reduce((b,e)=>{const dt=Math.abs(e.t-pt);return dt<=ytol*DAY&&(!b||dt<b.dt)?{e,dt}:b},null);
-        m=q&&q.e;hit=!!q;
-        yb=chance(ps.filter(e=>e.yr<=yr),yr,ytol);
-      }
-      let ret=null,mdd=null,alpha=null,tr=null;
-      if(allPkPs){
-        const pkClPrior=clusterize(allPkPs.filter(e=>e.yr<yr&&e.t<cutT),yr-1).filter(g=>g.en.length>=2);
-        const nkPrior=pkClPrior.sort((a,b)=>md(a.c.m-pd)-md(b.c.m-pd))[0];
-        if(nkPrior){
-          const qc=nkPrior.c.m;
-          const t1=Date.UTC(yr,0,0)+Math.round(pd)*DAY,t2=t1+Math.round(md(qc-pd))*DAY;
-          tr=tradeStats(t1,t2,yr);
-          if(tr){ret=tr.ret;mdd=tr.mdd;alpha=tr.alpha}
-        }
-      }
-      k.bt.push({yr,pd,ytol,a:m,hit,ret,mdd,alpha,tr,cv,ws:W?pt:null,we:W?tE:null,bs:yb});
-    }
-    k.n=k.bt.length;
-    const st=calcAcc(k.bt);
-    k.acc=st.acc;k.rawAcc=st.raw;k.hits=st.hits;k.str=st.str;k.base=W?null:st.base;
-    const rw=k.bt.filter(r=>r.ret!=null),rets=rw.map(r=>r.ret),mdds=rw.map(r=>r.mdd).filter(v=>v!=null),alphas=rw.map(r=>r.alpha).filter(v=>v!=null);
-    const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
-    k.rn=rw.length;k.win=rw.length?rw.filter(r=>r.ret>0).length/rw.length:null;
-    k.avg=av(rets);k.med=med(rets);
-    k.medMdd=med(mdds);k.worstMdd=mdds.length?Math.min(...mdds):null;
-    k.medAlpha=med(alphas);k.avgAlpha=av(alphas);
-    const holdD=k.nk?Math.round(md(k.nk.c.m-k.c.m)):null;
-    k.holdDays=holdD;
-    k.alphaRate=calcAlphaRate(k.medAlpha,holdD);
-  };
-  PK.cl.forEach(k=>test(k,PK.ps,null));
-  VL.cl.forEach(k=>{k.nk=PK.cl.slice().sort((a,b)=>md(a.c.m-k.c.m)-md(b.c.m-k.c.m))[0]||null;test(k,VL.ps,PK.ps)});
-  return{ex,PK,VL,nyr:y1-y0+1};
-}
-
-// Simulador de Operaciones Propuestas por el usuario
 const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+let CAL=null;
 const MSHORT=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 function mdToDoy(day,month){
   const d=Math.min(Math.max(1,day),MDAYS[month-1]||31);
@@ -1244,120 +1094,6 @@ function evalCustomOp(d,c){
   };
 }
 
-function side(A,c){
-  const isHl=(kd,idx)=>HL&&HL.kind===kd&&HL.idx===idx;
-  const pinBtn=HL&&HL.pin?'<button class="g" id="unpin" style="padding:2px 7px;font-size:11px">Quitar</button>':'';
-  const curTk=($("tk").value||"Sin ticker").trim().toUpperCase();
-  const isSavedKey=key=>C.some(x=>x.tk.trim().toUpperCase()===curTk&&x.key===key);
-
-  const custEvaluated=CUST.map((d,idx)=>({...evalCustomOp(d,c),idx}));
-  const custFormHtml=CUST_OPEN?`<div class="cust-box">
-    <div class="row" style="justify-content:space-between">
-      <b class="text-xs font-display text-indigo-600 dark:text-indigo-400">Simular compra y venta</b>
-      <button class="g sb" id="custClose">✕</button>
-    </div>
-    <div class="cust-row">
-      <div>
-        <span class="text-[11px] font-semibold text-slate-500">Fecha compra</span>
-        <div class="cust-pair">
-          <select id="cbDay">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${CUST_DRAFT.bDay===i+1?" selected":""}>${String(i+1).padStart(2,"0")}</option>`).join("")}</select>
-          <select id="cbMon">${MSHORT.map((m,i)=>`<option value="${i+1}"${CUST_DRAFT.bMonth===i+1?" selected":""}>${m}</option>`).join("")}</select>
-        </div>
-      </div>
-      <div>
-        <span class="text-[11px] font-semibold text-slate-500">Fecha venta</span>
-        <div class="cust-pair">
-          <select id="csDay">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${CUST_DRAFT.sDay===i+1?" selected":""}>${String(i+1).padStart(2,"0")}</option>`).join("")}</select>
-          <select id="csMon">${MSHORT.map((m,i)=>`<option value="${i+1}"${CUST_DRAFT.sMonth===i+1?" selected":""}>${m}</option>`).join("")}</select>
-        </div>
-      </div>
-    </div>
-    <div class="row" style="justify-content:space-between;margin-top:8px">
-      <label style="flex-direction:row;align-items:center;gap:5px">Ventana ±<input type="number" id="cTol" value="${CUST_DRAFT.tol}" min="0" max="30" style="width:52px;padding:3px 6px">días</label>
-      <button class="em sb" id="custAdd">Evaluar</button>
-    </div>
-  </div>`:"";
-
-  const custCard=ev=>{
-    const on=isHl("c",ev.idx);
-    const key="c|"+ev.bDoy+"|"+ev.sDoy+"|"+ev.tol;
-    const svd=isSavedKey(key);
-    return '<div class="it'+(on?" hl-on":"")+'" data-kd="c" data-idx="'+ev.idx+'" style="border-left-color:#7c3aed">'+
-      '<div class="hd"><b>Propuesta '+(ev.idx+1)+(on&&HL.pin?" 📌":"")+'</b><div class="row" style="gap:4px"><span>'+ev.holdDays+' días</span><button class="g sv-op'+(svd?" saved":"")+'" data-save-kd="c" data-save-idx="'+ev.idx+'">'+(svd?"✓ Guardado":"+ Portafolio")+'</button><button class="g sb" data-del-cust="'+ev.idx+'" title="Eliminar propuesta">✕</button></div></div>'+
-      '<div class="kv">Comprar<b>'+dd(ev.bDoy-ev.tol)+' – '+dd(ev.bDoy+ev.tol)+'</b></div>'+
-      '<div class="kv">Vender<b>'+dd(ev.sDoy-ev.tol)+' – '+dd(ev.sDoy+ev.tol)+'</b></div>'+
-      '<div class="kv">Fiabilidad ajustada<b class="'+(ev.acc>=.5?"ok":"no")+'">'+(ev.acc==null?"sin datos":pc(ev.acc)+" ("+ev.hits+"/"+ev.n+", bruta "+pc(ev.rawAcc)+")")+'</b></div>'+
-      (ev.base!=null?'<div class="kv">Azar (fecha cualquiera)<b>'+pc(ev.base)+'</b></div>':'')+
-      '<div class="kv">Retorno (mediana / prom.)<b class="'+((ev.med||0)>0?"ok":"no")+'">'+(ev.med==null?"s/d":(ev.med*100).toFixed(1)+"% / "+(ev.avg*100).toFixed(1)+"%")+'</b></div>'+
-      (ev.medAlpha!=null?'<div class="kv">Alpha estacional (med. / prom.)<b class="'+(ev.medAlpha>=0?"ok":"no")+'">'+spc(ev.medAlpha)+' / '+spc(ev.avgAlpha||0)+'</b></div>':'')+
-      (ev.alphaRate!=null?'<div class="kv" title="Promedio de Alpha generado por cada 30 días de tenencia">Vel. Alpha (cada 30d)<b class="'+(ev.alphaRate>=0?"ok":"no")+'">'+spc(ev.alphaRate)+'/30d</b></div>':'')+
-      (ev.medMdd!=null?'<div class="kv">Drawdown máx. (med. / peor)<b class="no">'+(ev.medMdd*100).toFixed(1)+'% / '+(ev.worstMdd*100).toFixed(1)+'%</b></div>':'')+
-      (ev.bavg!=null?'<div class="kv">Retorno azar<b>'+(ev.bavg*100).toFixed(1)+'%</b></div>':'')+
-      (ev.best?'<div class="kv">Mejor año<b class="ok">'+(ev.best.ret*100).toFixed(0)+'% ('+ev.best.yr+')</b></div><div class="kv">Peor año<b class="no">'+(ev.worst.ret*100).toFixed(0)+'% ('+ev.worst.yr+')</b></div>':'')+
-      '<details><summary>Detalle año por año ('+ev.n+' años)</summary>'+(ev.n?'<div class="tw"><table><thead><tr><th>Año</th><th>Compra</th><th>Venta</th><th>Retorno</th><th>Alpha</th><th>DD máx.</th></tr></thead><tbody>'+
-      ev.rows.map(r=>'<tr><td>'+r.yr+'</td><td>'+fm(r.t1)+'</td><td>'+fm(r.t2)+'</td><td class="'+(r.ret>0?"ok":"no")+'">'+(r.ret*100).toFixed(1)+'%</td><td class="'+(r.alpha>=0?"ok":"no")+'">'+spc(r.alpha)+'</td><td class="no">'+(r.mdd*100).toFixed(1)+'%</td></tr>').join("")+'</tbody></table></div>':'')+'</details></div>';
-  };
-
-  const custSection=(CUST_OPEN||custEvaluated.length)?'<div class="row" style="justify-content:space-between;margin:10px 0 6px"><h3 style="margin:0">Operaciones propuestas</h3>'+(CUST_OPEN?'':'<button class="g sb" id="custOpenInline">+ Proponer</button>')+'</div>'+custFormHtml+custEvaluated.map(custCard).join(""):'';
-
-  const it=k=>{
-    const on=isHl(k.kind,k.i);
-    const key=k.kind+"|"+k.i+"|"+Math.round(k.c.m);
-    const svd=isSavedKey(key);
-    return '<div class="it'+(on?" hl-on":"")+'" data-kd="'+k.kind+'" data-idx="'+k.i+'" style="border-left-color:'+pal(k)+'">'+
-      '<div class="hd"><b>'+nm(k)+(on&&HL.pin?" 📌":"")+'</b><div class="row" style="gap:6px"><span>'+(c.mode==="win"?dd(k.ws)+" – "+dd(k.we):dd(k.c.m))+'</span><button class="g sv-op'+(svd?" saved":"")+'" data-save-kd="'+k.kind+'" data-save-idx="'+k.i+'" title="Guardar este consejo en Portafolio">'+(svd?"✓ Guardado":"+ Portafolio")+'</button></div></div>'+
-      '<div class="kv">Fiabilidad ajustada<b class="'+(k.acc>=.5?"ok":"no")+'">'+(k.acc==null?"sin datos":pc(k.acc)+" ("+k.hits+"/"+k.n+" años)")+'</b></div>'+
-      '<div class="kv">Tolerancia<b>±'+k.tol+' días'+(c.atol?" (auto)":"")+'</b></div>'+
-      (k.str>=2?'<div class="kv">Racha reciente<b class="ok">'+k.str+' años seguidos</b></div>':'')+
-      '<details><summary>Ver más métricas y detalle anual</summary><div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)">'+
-        (k.acc!=null?'<div class="kv">Fiabilidad bruta<b>'+pc(k.rawAcc)+'</b></div>':'')+
-        (k.base!=null?'<div class="kv">Azar (fecha cualquiera)<b>'+pc(k.base)+'</b></div>':'')+
-        (c.atol?'<div class="kv">Dispersión circular (σ)<b>'+Math.round(k.c.sd)+' días</b></div>':'')+
-        (c.mode==="win"?'<div class="kv">Banda<b>'+(c.bnd*100).toFixed(0)+'% del '+(k.kind==="v"?"valle":"pico")+'</b></div><div class="kv">Duración típica<b>'+Math.round(k.len)+' días</b></div>':'')+
-        '<div class="kv">Oscilación típica<b>'+(k.sw*100).toFixed(0)+'%</b></div>'+
-        '<div class="kv">Se repite<b>'+k.en.length+' de '+A.nyr+' años</b></div>'+
-        (k.rn?'<div class="kv">Retorno al '+nm(k.nk)+'<b>mediana '+(k.med*100).toFixed(1)+'% (prom. '+(k.avg*100).toFixed(1)+'%, ganó '+pc(k.win)+')</b></div>'+
-        (k.medAlpha!=null?'<div class="kv">Alpha estacional (med. / prom.)<b class="'+(k.medAlpha>=0?"ok":"no")+'">'+spc(k.medAlpha)+' / '+spc(k.avgAlpha||0)+'</b></div>':'')+
-        (k.alphaRate!=null?'<div class="kv" title="Promedio de Alpha generado por cada 30 días de tenencia">Vel. Alpha (cada 30d)<b class="'+(k.alphaRate>=0?"ok":"no")+'">'+spc(k.alphaRate)+'/30d ('+k.holdDays+'d)</b></div>':'')+
-        (k.medMdd!=null?'<div class="kv">Drawdown máx. (med. / peor)<b class="no">'+(k.medMdd*100).toFixed(1)+'% / '+(k.worstMdd*100).toFixed(1)+'%</b></div>':''):'')+
-        '<div class="sm mu" style="margin-top:4px">Años detectados: '+k.en.map(e=>e.yr).join(", ")+'</div>'+
-        (k.n?'<div class="tw"><table><thead><tr><th>Año</th><th>Prevista</th><th>Real</th><th>Estado</th>'+(k.rn?'<th>Ret.</th><th>Alpha</th><th>DD</th>':'')+'</tr></thead><tbody>'+
-        k.bt.map(r=>'<tr><td>'+r.yr+'</td><td>'+(r.ws?fm(r.ws)+"–"+fm(r.we):fm(Date.UTC(r.yr,0,0)+Math.round(r.pd)*DAY)+" ±"+r.ytol+"d")+'</td><td>'+(r.a?fm(r.a.t):"no hubo")+(r.cv!=null?" ("+pc(r.cv)+")":"")+'</td><td class="'+(r.hit?"ok":"no")+'">'+(r.hit?"acierto":"falló")+'</td>'+(k.rn?'<td class="'+(r.ret>0?"ok":"no")+'">'+(r.ret==null?"s/d":(r.ret*100).toFixed(1)+"%")+'</td><td class="'+(r.alpha>=0?"ok":"no")+'">'+(r.alpha==null?"s/d":spc(r.alpha))+'</td><td class="no">'+(r.mdd==null?"s/d":(r.mdd*100).toFixed(1)+"%")+'</td>':'')+'</tr>').join("")+'</tbody></table></div>':'')+
-      '</div></details></div>';
-  };
-  const g=(t,a)=>'<h3>'+t+'</h3>'+(a.length?a.map(it).join(""):'<div class="sm mu">Ninguno con estos parámetros.</div>');
-  $("cyc").innerHTML='<div class="hl-hint"><span>'+(HL&&HL.pin?'Fijado: <b>'+(HL.kind==="c"?"Propuesta "+(HL.idx+1):(HL.kind==="v"?"Valle ":"Pico ")+(HL.idx+1))+'</b>':'Pasá el mouse o tocá un ciclo para resaltarlo')+'</span>'+pinBtn+'</div>'+custSection+g("Valles, para comprar",A.VL.cl)+g("Picos, para vender",A.PK.cl);
-}
-
-function reco(A,c){
-  const VL=A.VL,PK=A.PK,t0=Math.floor(Date.now()/DAY)*DAY,td=doy(t0),last=P[P.length-1].t;
-  if(!VL.cl.length&&!PK.cl.length){$("now").innerHTML='<div class="sm mu">No hay picos ni valles recurrentes para recomendar.</div>';R.reco=null;R.sum=null;return}
-  const W=c.mode==="win",cur=VL.cl.concat(PK.cl).map(k=>W?{k,dn:md(k.ws-td),ds:md(td-k.ws)<=k.len?0:999,tl:k.tol}:{k,dn:md(k.c.m-td),ds:cd(td,k.c.m),tl:k.tol});
-  const near=cur.filter(o=>Math.abs(o.ds)<=o.tl).sort((a,b)=>Math.abs(a.ds)-Math.abs(b.ds))[0],srt=cur.slice().sort((a,b)=>a.dn-b.dn),nx=srt[0];
-  const nd=o=>t0+Math.round(o.dn)*DAY,fa=o=>o.k.acc==null?"sin validar":pc(o.k.acc)+" ("+lv(o.k.acc)+")";
-  let tag,txt,o2;
-  if(near){
-    o2=near;const v=near.k.kind==="v";tag=v?"Zona de compra":"Zona de venta";
-    txt="estamos a menos de "+near.tl+" días del "+(v?"valle":"pico")+" típico del "+dd(near.k.c.m)+" ("+nm(near.k)+"). "+(v?"Históricamente es donde el precio toca fondo antes de subir."+(near.k.rn?" Comprando en esa fecha y vendiendo en el "+nm(near.k.nk)+", la mediana de retorno fue "+(near.k.med*100).toFixed(1)+"% (Alpha "+spc(near.k.medAlpha||0)+", drawdown mediano "+(near.k.medMdd*100).toFixed(1)+"%).":""):"Históricamente es donde el precio marca su máximo local: una zona para tomar ganancias más que para comprar.");
-  }else{
-    o2=nx;const v=nx.k.kind==="v";tag=v?"Esperar el valle":"Tramo alcista esperado";
-    txt=v?"el próximo valle, momento de compra, es el "+fd(nd(nx))+" ("+nm(nx.k)+", en "+Math.round(nx.dn)+" días). Hasta entonces conviene esperar.":"el próximo pico es el "+fd(nd(nx))+" ("+nm(nx.k)+", en "+Math.round(nx.dn)+" días). El precio suele subir hacia esa fecha.";
-  }
-  if(W){
-    const v=o2.k.kind==="v",w=dd(o2.k.ws)+" al "+dd(o2.k.we);
-    if(near)txt="hoy estamos dentro de la ventana del "+w+" ("+nm(o2.k)+"), donde el precio suele estar "+(v?"bajo, cerca del mínimo. Es una ventana de compra.":"alto, cerca del máximo. Es una ventana de venta.");
-    else{tag=v?"Esperar la ventana de compra":"Tramo alcista esperado";txt="la próxima ventana de "+(v?"compra":"venta")+" es del "+w+" ("+nm(o2.k)+", empieza en "+Math.round(o2.dn)+" días)."}
-  }
-  const fi=fa(o2);txt+=" Fiabilidad ajustada de ese "+(o2.k.kind==="v"?"valle":"pico")+": "+fi+".";
-  const lst=kd=>srt.filter(o=>o.k.kind===kd).map(o=>fd(nd(o))+" ("+fa(o)+")").join(", ")||"ninguno";
-  const np="Próximos valles: "+lst("v")+". Próximos picos: "+lst("p")+".",old=Math.round((t0-last)/DAY);
-  const sm=a=>a.cl.map(k=>dd(k.c.m)+" ("+(k.acc==null?"s/d":pc(k.acc))+")").join(", ")||"ninguno";
-  R.reco={tag,txt,fi,np,k:o2.k};R.sum={pk:"valles "+sm(VL)+"; picos "+sm(PK)};
-  const pillCls=tag.includes("compra")?"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400":tag.includes("venta")?"bg-amber-500/15 text-amber-600 dark:text-amber-400":"bg-indigo-500/15 text-indigo-600 dark:text-indigo-400";
-  $("now").innerHTML='<div class="reco"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold '+pillCls+' mr-1.5">'+tag+'</span> <span class="text-xs text-slate-400 tabular-nums">Hoy: '+fd(t0)+'</span><p style="margin:6px 0 0;font-weight:500">'+txt[0].toUpperCase()+txt.slice(1)+'</p></div><div class="sm mu" style="margin-bottom:8px">'+np+(old>30?' Datos hasta el '+fd(last)+', hace '+old+' días.':'')+'</div>';
-}
-
-let CAL=null;
 function calS(){
   if(CAL&&CAL.P===P)return CAL;
   const t0=Math.floor(P[0].t/DAY),D=Math.floor(P[P.length-1].t/DAY)-t0+1,px=new Float64Array(D);
@@ -1407,7 +1143,7 @@ function opCalc(c){
   const baseOps=pick(ys);
   const ops=baseOps.map(o=>{
     const w=[];
-    for(let i=Math.max(3,c.ymin);i<ys.length;i++){
+    for(let i=3;i<ys.length;i++){
       const Y=ys[i],pr=ys.slice(0,i);
       let bestB=o.b,bestH=o.h,bestS=-Infinity;
       for(let db=-24;db<=24;db+=3){
@@ -1473,7 +1209,7 @@ function opSide(O,c){
     const key="c|"+ev.bDoy+"|"+ev.sDoy+"|"+ev.tol;
     const svd=isSavedKey(key);
     return '<div class="it'+(on?" hl-on":"")+'" data-kd="c" data-idx="'+ev.idx+'" style="border-left-color:#7c3aed">'+
-      '<div class="hd"><b>Propuesta '+(ev.idx+1)+(on&&HL.pin?" 📌":"")+'</b><div class="row" style="gap:4px"><span>'+ev.holdDays+' días</span><button class="g sv-op'+(svd?" saved":"")+'" data-save-kd="c" data-save-idx="'+ev.idx+'">'+(svd?"✓ Guardado":"+ Portafolio")+'</button><button class="g sb" data-del-cust="'+ev.idx+'" title="Eliminar propuesta">✕</button></div></div>'+
+      '<div class="hd"><b>Propuesta '+(ev.idx+1)+(on&&HL.pin?" 📌":"")+'</b><div class="row" style="gap:4px"><span>'+ev.holdDays+' días</span><button class="g sv-op'+(svd?" saved":"")+'" data-save-kd="c" data-save-idx="'+ev.idx+'">'+(svd?"✓ Guardado":"+ Portafolio")+'</button><button class="g sb" data-del-cust="'+ev.idx+'" title="Eliminar propuesta">Eliminar</button></div></div>'+
       '<div class="kv">Comprar<b>'+dd(ev.bDoy-ev.tol)+' – '+dd(ev.bDoy+ev.tol)+'</b></div>'+
       '<div class="kv">Vender<b>'+dd(ev.sDoy-ev.tol)+' – '+dd(ev.sDoy+ev.tol)+'</b></div>'+
       '<div class="kv">Fiabilidad ajustada<b class="'+(ev.acc>=.5?"ok":"no")+'">'+(ev.acc==null?"sin datos":pc(ev.acc)+" ("+ev.hits+"/"+ev.n+", bruta "+pc(ev.rawAcc)+")")+'</b></div>'+
@@ -1488,7 +1224,7 @@ function opSide(O,c){
       ev.rows.map(r=>'<tr><td>'+r.yr+'</td><td>'+fm(r.t1)+'</td><td>'+fm(r.t2)+'</td><td class="'+(r.ret>0?"ok":"no")+'">'+(r.ret*100).toFixed(1)+'%</td><td class="'+(r.alpha>=0?"ok":"no")+'">'+spc(r.alpha)+'</td><td class="no">'+(r.mdd*100).toFixed(1)+'%</td></tr>').join("")+'</tbody></table></div>':'')+'</details></div>';
   };
 
-  const custSection=(CUST_OPEN||custEvaluated.length)?'<div class="row" style="justify-content:space-between;margin:10px 0 6px"><h3 style="margin:0">Operaciones propuestas</h3>'+(CUST_OPEN?'':'<button class="g sb" id="custOpenInline">+ Proponer</button>')+'</div>'+custFormHtml+custEvaluated.map(custCard).join(""):'';
+  const custSection='<div class="row" style="justify-content:space-between;margin:10px 0 6px"><h3 style="margin:0">Operaciones propuestas</h3>'+(CUST_OPEN?'':'<button class="g sb" id="custOpenInline">+ Proponer</button>')+'</div>'+custFormHtml+(custEvaluated.length?custEvaluated.map(custCard).join(""):(CUST_OPEN?'':'<div class="sm mu">Proponé una compra y venta para evaluarla con el historial.</div>'));
 
   const f=b=>dd(b+1),it=(o,k)=>{
     const key="o|"+k+"|"+o.b+"|"+o.h;
@@ -1509,27 +1245,6 @@ function opSide(O,c){
   $("cyc").innerHTML='<div class="hl-hint"><span>'+(HL&&HL.pin?'Fijado: <b>'+(HL.kind==="c"?"Propuesta "+(HL.idx+1):"Operación "+(HL.idx+1))+'</b>':'Pasá el mouse o tocá una operación para resaltarla')+'</span>'+pinBtn+'</div>'+custSection+'<h3>Operaciones de compra y venta</h3>'+(O.ops.length?O.ops.map(it).join(""):'<div class="sm mu">No hay datos suficientes.</div>');
 }
 
-function opReco(O,c){
-  const t0=Math.floor(Date.now()/DAY)*DAY,td=doy(t0),W=c.wl,last=P[P.length-1].t,hf=O.half;
-  if(!O.ops.length){$("now").innerHTML='<div class="sm mu">No hay datos suficientes para armar operaciones.</div>';R.reco=null;R.sum=null;return}
-  const ev=[];O.ops.forEach((o,k)=>{const sb=md(o.b+1-hf,365),ss=md(o.b+1+o.h-hf,365);ev.push({k,o,t:"c",s:sb,ins:md(td-sb,365)<=W,dn:md(sb-td,365)},{k,o,t:"v",s:ss,ins:md(td-ss,365)<=W,dn:md(ss-td,365)})});
-  const near=ev.find(e=>e.ins),e=near||ev.slice().sort((a,b)=>a.dn-b.dn)[0],o=e.o,rng=s=>dd(s)+" al "+dd(s+W),bw=rng(md(o.b+1-hf,365)),sw=rng(md(o.b+1+o.h-hf,365));
-  let tag,txt;
-  if(near){
-    tag=e.t==="c"?"Zona de compra":"Zona de venta";
-    txt=e.t==="c"?"hoy estamos en la ventana de compra del "+bw+" (Operación "+(e.k+1)+"). Vender entre el "+sw+", en unos "+o.h+" días.":"hoy estamos en la ventana de venta del "+sw+" (Operación "+(e.k+1)+"), comprada en la ventana del "+bw+".";
-  }else{
-    tag=e.t==="c"?"Esperar la ventana de compra":"Mantener hasta la venta";
-    txt=e.t==="c"?"la próxima ventana de compra es del "+bw+" (Operación "+(e.k+1)+", empieza en "+Math.round(e.dn)+" días).":"la próxima ventana de venta es del "+sw+" (Operación "+(e.k+1)+", empieza en "+Math.round(e.dn)+" días).";
-  }
-  const fi=o.win==null?"sin validar":pc(o.win)+" ajustada ("+o.hits+"/"+o.n+" años ganadores"+(o.med!=null?", mediana "+(o.med*100).toFixed(1)+"%":"")+")";
-  txt+=" Fiabilidad de esa operación: "+fi+".";
-  const np=O.ops.map((o,k)=>"Operación "+(k+1)+": comprar "+rng(md(o.b+1-hf,365))+", vender "+rng(md(o.b+1+o.h-hf,365))).join(". ")+".",old=Math.round((t0-last)/DAY);
-  R.reco={tag,txt,fi,np,opIdx:e.k};R.sum={pk:O.ops.map((o,k)=>"op"+(k+1)+" "+dd(o.b+1)+" a "+dd(o.b+1+o.h)+" ("+(o.win==null?"s/d":pc(o.win))+")").join(", ")};
-  const pillCls=tag.includes("compra")?"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400":tag.includes("venta")?"bg-amber-500/15 text-amber-600 dark:text-amber-400":"bg-indigo-500/15 text-indigo-600 dark:text-indigo-400";
-  $("now").innerHTML='<div class="reco"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold '+pillCls+' mr-1.5">'+tag+'</span> <span class="text-xs text-slate-400 tabular-nums">Hoy: '+fd(t0)+'</span><p style="margin:6px 0 0;font-weight:500">'+txt[0].toUpperCase()+txt.slice(1)+'</p></div><div class="sm mu" style="margin-bottom:8px">'+np+(old>30?' Datos hasta el '+fd(last)+', hace '+old+' días.':'')+'</div>';
-}
-
 function opLib(O){
   const cl=[];O.ops.forEach((o,k)=>{const b=o.b+1,hf=O.half,bt=o.best?[o.best.yr,o.best.ret]:null,wt=o.worst?[o.worst.yr,o.worst.ret]:null;
     cl.push({kd:"v",i:k,m:b,sd:0,ws:md(b-hf,365),we:md(b+hf,365),holdDays:o.h,acc:o.win,n:o.n,ny:o.n,base:o.bwin,avg:o.med!=null?o.med:o.wavg,alpha:o.medAlpha,alphaRate:o.alphaRate,mdd:o.medMdd,win:o.rawWin,rn:o.n,best:bt,worst:wt});
@@ -1539,27 +1254,17 @@ function opLib(O){
 }
 
 function run(){
-  if(!P)return;
-  $("wopts").style.display=$("md").value==="win"?"contents":"none";
-  $("oopts").style.display=$("md").value==="op"?"contents":"none";
+if(!P)return;
   const c=cfg();
-  if(c.mode==="op"){
+  
     const O=opCalc(c);
     if(HL&&HL.kind!=="o"&&HL.kind!=="c")HL=null;
     if(HL&&HL.kind==="o"&&HL.idx>=O.ops.length)HL=null;
     if(HL&&HL.kind==="c"&&HL.idx>=CUST.length)HL=null;
     R={ex:[],minC:1,rf:c.rf,rt:c.rt,A:null,mode:"op",op:O,wl:c.wl};
-    draw();opSide(O,c);opReco(O,c);return;
-  }
-  const A=analyze(prep($("dt").checked),c);
-  if(HL){
-    const maxL=HL.kind==="c"?CUST.length:HL.kind==="v"?A.VL.cl.length:HL.kind==="p"?A.PK.cl.length:0;
-    if(HL.idx>=maxL)HL=null;
-  }
-  R={ex:A.ex,minC:c.mc,rf:c.rf,rt:c.rt,A,mode:c.mode,bnd:c.bnd};
-  draw();side(A,c);reco(A,c);
+    
+draw();opSide(O,c);
 }
-
 // Motor gráfico de serie histórica continua y minimapa
 let VW=null;
 const PADL=56,iso=t=>new Date(t).toISOString().slice(0,10);
@@ -1572,7 +1277,7 @@ function mmDraw(){
   const c=$("mm"),w=c.clientWidth,h=c.clientHeight||36,r=window.devicePixelRatio||1;
   if(!w)return;
   c.width=w*r;c.height=h*r;const g=c.getContext("2d");g.scale(r,r);
-  const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim(),f=P[0].t,l=P[P.length-1].t,F=$("lg").checked?Math.log:(v=>v);
+  const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim(),f=P[0].t,l=P[P.length-1].t,F=(v=>v);
   let mn=Infinity,mx=-Infinity;P.forEach(p=>{const v=F(p.v);if(v<mn)mn=v;if(v>mx)mx=v});
   const X=t=>(t-f)/(l-f)*(w-2)+1,Y=v=>h-3-(F(v)-mn)/((mx-mn)||1)*(h-6);
   g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(p.t),Y(p.v)):g.moveTo(X(p.t),Y(p.v)));g.strokeStyle=col("--mu");g.lineWidth=1;g.stroke();
@@ -1588,7 +1293,7 @@ function draw(hi){
   const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim();
   const t0=VW.a,t1=VW.b,ia=Math.max(0,lb(t0)-1),ib=Math.min(P.length-1,lb(t1)+1);
   let mn=Infinity,mx=-Infinity;for(let i=ia;i<=ib;i++){const v=P[i].v;if(v<mn)mn=v;if(v>mx)mx=v}
-  const lg=$("lg").checked,F=lg?Math.log:(v=>v),pd=(F(mx)-F(mn))*.06||1,a0=F(mn)-pd,a1=F(mx)+pd,pl=PADL,pb=22;
+  const lg=false,F=(v=>v),pd=(F(mx)-F(mn))*.06||1,a0=F(mn)-pd,a1=F(mx)+pd,pl=PADL,pb=22;
   const X=t=>pl+(t-t0)/(t1-t0)*(w-pl-8),Yv=v=>h-pb-(F(v)-a0)/(a1-a0)*(h-pb-8);
   g.font="11px Inter,system-ui,sans-serif";g.fillStyle=col("--mu");g.strokeStyle=col("--bd");
   const nt=(a,b,k)=>{const s0=(b-a)/k,m=10**Math.floor(Math.log10(s0)),f=s0/m,s=(f<1.5?1:f<3?2:f<7?5:10)*m,o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(v);return{o,s}};
@@ -1664,11 +1369,11 @@ function draw(hi){
         g.strokeStyle=r.ret>=0?col("--ok"):col("--no");g.lineWidth=2.4;
         g.beginPath();g.moveTo(X(r.tr.t1),Yv(r.tr.p1));g.lineTo(X(r.tr.t2),Yv(r.tr.p2));g.stroke();
       });
+      const wl=Math.max(2,ev.tol*2);
       for(let y=y0v;y<=y1v;y++){
-        const a=Date.UTC(y,0,1)+(o.b-hf)*DAY;
-        [[a,VC[HL.idx]],[a+o.h*DAY,RC[HL.idx]]].forEach(([q,clr])=>{
-          if(q+R.wl*DAY<t0||q>t1)return;
-          const x1=X(q),x2=Math.max(x1+2,X(q+R.wl*DAY));
+        [[Date.UTC(y,0,0)+(bDoy-ev.tol)*DAY,"#10b981"],[Date.UTC(y,0,0)+(sDoy-ev.tol)*DAY,"#f59e0b"]].forEach(([q,clr])=>{
+          if(q+wl*DAY<t0||q>t1)return;
+          const x1=X(q),x2=Math.max(x1+2,X(q+wl*DAY));
           g.globalAlpha=.28;g.fillStyle=clr;g.fillRect(x1,4,x2-x1,h-pb-4);
           g.globalAlpha=.85;g.strokeStyle=clr;g.lineWidth=1.2;g.strokeRect(x1,4,x2-x1,h-pb-4);
         });
@@ -1753,8 +1458,9 @@ function buildSeasonData(){
   const mode=$("szMd")?$("szMd").value:"idx";
   const span=+($("szSp")?$("szSp").value:0);
   const detY=(R&&R.ex&&R.ex.y)?R.ex.y:prep(true).y;
-  const byYr=new Map();
+  const byYr=new Map(),ca=cfg();
   for(let i=0;i<P.length;i++){
+    if(P[i].t<ca.rf||P[i].t>ca.rt)continue;
     const yr=new Date(P[i].t).getUTCFullYear();
     if(!byYr.has(yr))byYr.set(yr,[]);
     byYr.get(yr).push({d:doy(P[i].t),v:P[i].v,dy:detY[i]});
@@ -2051,7 +1757,7 @@ $("f").addEventListener("change",e=>{
 });
 $("tk").addEventListener("input",()=>{$("tk").dataset.u="1"});
 $("demo").addEventListener("click",()=>{$("tk").value="EJEMPLO";load(demo(),". Datos sintéticos de ejemplo.")});
-["s","m","l","mc","tol","atol","dt","lg","rf","rt","gap","ymin","md","bnd","cov","wl","hmx","nop"].forEach(i=>$(i).addEventListener("change",()=>{if(i==="rf"||i==="rt")VW=null;run()}));
+["rf","rt","wl","hmx","nop"].forEach(i=>$(i).addEventListener("change",()=>{if(i==="rf"||i==="rt")VW=null;run()}));
 ["szMd","szSp","szAvg","szOnly","szCol"].forEach(i=>$(i).addEventListener("change",()=>{if(P&&R)draw()}));
 $("rr").addEventListener("click",()=>{if(P){setRange();VW=null;run()}});
 window.addEventListener("resize",()=>{if(P&&R)draw()});
@@ -2107,20 +1813,16 @@ $("cyc").addEventListener("mouseleave",()=>{
     draw();
   }
 });
-$("btnCust").addEventListener("click",()=>{
-  if(!P)return;
-  CUST_OPEN=!CUST_OPEN;
-  if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());
-});
 $("cyc").addEventListener("click",e=>{
-  if(e.target.id==="custOpenInline"){CUST_OPEN=true;if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());return}
-  if(e.target.id==="custClose"){CUST_OPEN=false;if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());return}
+  if(e.target.id==="custOpenInline"){CUST_OPEN=true;opSide(R.op,cfg());return}
+  if(e.target.id==="custClose"){CUST_OPEN=false;opSide(R.op,cfg());return}
   if(e.target.id==="custAdd"){
     CUST_DRAFT={bDay:+$("cbDay").value,bMonth:+$("cbMon").value,sDay:+$("csDay").value,sMonth:+$("csMon").value,tol:Math.max(0,+$("cTol").value||0)};
     CUST.push({...CUST_DRAFT});
     if(CUST.length>3)CUST.shift();
+    CUST_OPEN=false;
     HL={kind:"c",idx:CUST.length-1,pin:true};
-    draw();if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());
+    draw();opSide(R.op,cfg());
     return;
   }
   const delC=e.target.closest("[data-del-cust]");
@@ -2128,7 +1830,7 @@ $("cyc").addEventListener("click",e=>{
     const idx=+delC.dataset.delCust;
     CUST.splice(idx,1);
     if(HL&&HL.kind==="c")HL=null;
-    draw();if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());
+    draw();opSide(R.op,cfg());
     return;
   }
   const svBtn=e.target.closest("[data-save-kd]");
@@ -2140,7 +1842,7 @@ $("cyc").addEventListener("click",e=>{
       saveAdviceObj({
         key:"c|"+ev.bDoy+"|"+ev.sDoy+"|"+ev.tol,
         label:"Propuesta "+(idx+1)+" ("+dd(ev.bDoy)+" → "+dd(ev.sDoy)+")",
-        kind:"c",holdDays:ev.holdDays,
+        kind:"c",holdDays:ev.holdDays,yrs:ev.rows.map(r=>({yr:r.yr,ret:r.ret,b:Math.round((r.t1-Date.UTC(r.yr,0,1))/DAY),h:ev.holdDays})),
         buyM:ev.bDoy,buyWs:md(ev.bDoy-ev.tol,365),buyWe:md(ev.bDoy+ev.tol,365),
         sellM:ev.sDoy,sellWs:md(ev.sDoy-ev.tol,365),sellWe:md(ev.sDoy+ev.tol,365),
         buyStr:dd(ev.bDoy-ev.tol)+" – "+dd(ev.bDoy+ev.tol),
@@ -2155,7 +1857,7 @@ $("cyc").addEventListener("click",e=>{
       saveAdviceObj({
         key:"o|"+idx+"|"+o.b+"|"+o.h,
         label:"Operación "+(idx+1),
-        kind:"o",holdDays:o.h,
+        kind:"o",holdDays:o.h,yrs:o.rows.map(r=>({yr:r.yr,ret:r.ret,b:r.b,h:r.h})),
         buyM:o.b+1,buyWs:md(o.b+1-hf,365),buyWe:md(o.b+1+hf,365),
         sellM:md(o.b+1+o.h,365),sellWs:md(o.b+1+o.h-hf,365),sellWe:md(o.b+1+o.h+hf,365),
         buyStr:f(o.b-hf)+" – "+f(o.b+hf),
@@ -2186,7 +1888,7 @@ $("cyc").addEventListener("click",e=>{
   }
   if(e.target.id==="unpin"){
     HL=null;
-    if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());
+    opSide(R.op,cfg());
     draw();return;
   }
   if(e.target.closest("summary")||e.target.closest("details"))return;
@@ -2194,7 +1896,7 @@ $("cyc").addEventListener("click",e=>{
   const kd=it.dataset.kd,idx=+it.dataset.idx;
   if(HL&&HL.pin&&HL.kind===kd&&HL.idx===idx)HL=null;
   else HL={kind:kd,idx,pin:true};
-  if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg());
+  opSide(R.op,cfg());
   draw();
 });
 
@@ -2222,7 +1924,6 @@ $("yrBar").addEventListener("click",e=>{
 });
 
 // Gestión de notas, consejos y tags de rendimiento guardados en Portafolio
-try{N=JSON.parse(localStorage.getItem("notas-ciclos")||"[]")}catch(e){N=[]}
 try{C=JSON.parse(localStorage.getItem("consejos-portafolio")||"[]")}catch(e){C=[]}
 try{TAGS=JSON.parse(localStorage.getItem("tags-operaciones")||"{}")}catch(e){TAGS={}}
 function saveTags(){try{localStorage.setItem("tags-operaciones",JSON.stringify(TAGS))}catch(e){}}
@@ -2231,6 +1932,8 @@ function updPortBadge(){
   b.textContent=C.length;
   b.hidden=C.length===0;
 }
+let DS={};try{DS=JSON.parse(localStorage.getItem("series-portafolio")||"{}")}catch(e){}
+function gcDS(){const u=new Set(C.map(c=>c.snap&&c.snap.sid));Object.keys(DS).forEach(k=>{if(!u.has(k))delete DS[k]});try{localStorage.setItem("series-portafolio",JSON.stringify(DS))}catch(e){}}
 function saveC(){
   try{localStorage.setItem("consejos-portafolio",JSON.stringify(C))}catch(e){}
   updPortBadge();
@@ -2246,72 +1949,19 @@ function saveAdviceObj(item){
     span:fd(P[0].t)+" – "+fd(P[P.length-1].t),
     ...item
   };
+  const sid=tk+"|"+P.length+"|"+P[0].t+"|"+P[P.length-1].t+"|"+P.reduce((a,x)=>a+x.v,0).toFixed(2);
+  const hl=item.kind==="o"?{kind:"o",idx:+item.key.split("|")[1]}:{kind:"c",idx:CUST.findIndex(d=>{const v=evalCustomOp(d,cfg());return "c|"+v.bDoy+"|"+v.sDoy+"|"+v.tol===item.key})};
+  const p={};["wl","hmx","nop","rf","rt","szMd","szSp","szAvg","szOnly","szCol"].forEach(k=>{const el=$(k);if(el)p[k]=el.type==="checkbox"?el.checked:el.value});
+  const isNew=!DS[sid];DS[sid]=DS[sid]||P.map(x=>[x.t/DAY,x.v]);
+  try{localStorage.setItem("series-portafolio",JSON.stringify(DS))}catch(e){if(isNew)delete DS[sid];$("cpm").textContent="No hay espacio para guardar. Eliminá alguna operación.";return}
+  entry.snap={sid,p,hl,cust:CUST.map(x=>({...x})),vw:VW&&{...VW},years:[...SZ.pin]};
   const exIdx=C.findIndex(x=>x.tk.trim().toUpperCase()===tk&&x.key===entry.key);
   if(exIdx>=0)C[exIdx]=entry;
   else C.unshift(entry);
   saveC();
-  $("cpm").textContent="Consejo guardado en Portafolio.";
-  if(R){if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg())}
+  saveC();gcDS();$("cpm").textContent="Operación guardada en Portafolio.";
+  if(R){opSide(R.op,cfg())}
   rp();
-}
-function saveCurrentAdvice(){
-  if(!P||!R){$("cpm").textContent="Primero cargá un activo.";return}
-  if(HL&&HL.kind==="c"&&CUST[HL.idx]){
-    const ev=evalCustomOp(CUST[HL.idx],cfg());
-    saveAdviceObj({
-      key:"c|"+ev.bDoy+"|"+ev.sDoy+"|"+ev.tol,
-      label:"Propuesta "+(HL.idx+1)+" ("+dd(ev.bDoy)+" → "+dd(ev.sDoy)+")",
-      kind:"c",holdDays:ev.holdDays,
-      buyM:ev.bDoy,buyWs:md(ev.bDoy-ev.tol,365),buyWe:md(ev.bDoy+ev.tol,365),
-      sellM:ev.sDoy,sellWs:md(ev.sDoy-ev.tol,365),sellWe:md(ev.sDoy+ev.tol,365),
-      buyStr:dd(ev.bDoy-ev.tol)+" – "+dd(ev.bDoy+ev.tol),
-      sellStr:dd(ev.sDoy-ev.tol)+" – "+dd(ev.sDoy+ev.tol),
-      acc:ev.acc,hits:ev.hits,n:ev.n,base:ev.base,
-      med:ev.med,alpha:ev.medAlpha,alphaRate:ev.alphaRate,mdd:ev.medMdd,
-      best:ev.best?[ev.best.yr,ev.best.ret]:null,worst:ev.worst?[ev.worst.yr,ev.worst.ret]:null,
-      txt:"Operación propuesta: comprar "+dd(ev.bDoy-ev.tol)+" – "+dd(ev.bDoy+ev.tol)+" y vender "+dd(ev.sDoy-ev.tol)+" – "+dd(ev.sDoy+ev.tol)+" (~"+ev.holdDays+" días de tenencia)."
-    });
-    return;
-  }
-  if(R.mode==="op"){
-    const idx=HL&&HL.kind==="o"?HL.idx:(R.reco&&R.reco.opIdx!=null?R.reco.opIdx:0);
-    const o=R.op.ops[idx];
-    if(!o){$("cpm").textContent="No hay operación disponible para guardar.";return}
-    const hf=R.op.half,f=b=>dd(b+1);
-    saveAdviceObj({
-      key:"o|"+idx+"|"+o.b+"|"+o.h,
-      label:"Operación "+(idx+1),
-      kind:"o",holdDays:o.h,
-      buyM:o.b+1,buyWs:md(o.b+1-hf,365),buyWe:md(o.b+1+hf,365),
-      sellM:md(o.b+1+o.h,365),sellWs:md(o.b+1+o.h-hf,365),sellWe:md(o.b+1+o.h+hf,365),
-      buyStr:f(o.b-hf)+" – "+f(o.b+hf),
-      sellStr:f(o.b+o.h-hf)+" – "+f(o.b+o.h+hf),
-      acc:o.win,hits:o.hits,n:o.n,base:o.bwin,
-      med:o.med,alpha:o.medAlpha,alphaRate:o.alphaRate,mdd:o.medMdd,
-      best:o.best?[o.best.yr,o.best.ret]:null,worst:o.worst?[o.worst.yr,o.worst.ret]:null,
-      txt:"Comprar entre "+f(o.b-hf)+" y "+f(o.b+hf)+", vender entre "+f(o.b+o.h-hf)+" y "+f(o.b+o.h+hf)+" ("+o.h+" días de tenencia)."
-    });
-    return;
-  }
-  let k=null;
-  if(HL&&(HL.kind==="v"||HL.kind==="p"))k=(HL.kind==="v"?R.A.VL:R.A.PK).cl[HL.idx];
-  if(!k&&R.reco&&R.reco.k)k=R.reco.k;
-  if(!k){$("cpm").textContent="No hay un ciclo activo para guardar.";return}
-  const c=cfg(),W=c.mode==="win",kd=k.kind;
-  const holdD=kd==="v"&&k.nk?Math.round(md(k.nk.c.m-k.c.m)):null;
-  saveAdviceObj({
-    key:kd+"|"+k.i+"|"+Math.round(k.c.m),
-    label:nm(k)+(kd==="v"&&k.nk?" → "+nm(k.nk):""),
-    kind:kd,holdDays:holdD,
-    buyM:kd==="v"?k.c.m:null,buyWs:kd==="v"?(W?k.ws:md(k.c.m-k.tol,365)):null,buyWe:kd==="v"?(W?k.we:md(k.c.m+k.tol,365)):null,
-    sellM:kd==="p"?k.c.m:(k.nk?k.nk.c.m:null),sellWs:kd==="p"?(W?k.ws:md(k.c.m-k.tol,365)):(k.nk?md(k.nk.c.m-k.nk.tol,365):null),sellWe:kd==="p"?(W?k.we:md(k.c.m+k.tol,365)):(k.nk?md(k.nk.c.m+k.nk.tol,365):null),
-    buyStr:kd==="v"?(W?dd(k.ws)+" – "+dd(k.we):dd(k.c.m)+" ±"+k.tol+"d"):"—",
-    sellStr:kd==="p"?(W?dd(k.ws)+" – "+dd(k.we):dd(k.c.m)+" ±"+k.tol+"d"):(k.nk?dd(k.nk.c.m)+" ±"+k.nk.tol+"d":"—"),
-    acc:k.acc,hits:k.hits,n:k.n,base:k.base,
-    med:k.med,alpha:k.medAlpha,alphaRate:k.alphaRate,mdd:k.medMdd,
-    best:null,worst:null,
-    txt:kd==="v"?"Zona de compra alrededor del "+dd(k.c.m)+" (±"+k.tol+"d)"+(k.nk?", salida prevista en "+nm(k.nk)+" ("+dd(k.nk.c.m)+").":"."):"Zona de toma de ganancias alrededor del "+dd(k.c.m)+" (±"+k.tol+"d)."
-  });
 }
 function evalAdviceStatus(it,td){
   const inWin=(ws,we)=>ws!=null&&we!=null&&(ws<=we?(td>=ws&&td<=we):(td>=ws||td<=we));
@@ -2336,25 +1986,6 @@ function evalAdviceStatus(it,td){
   return{tag:"Próxima venta · "+dSell+"d",cls:"bg-amber-500/15 text-amber-600 dark:text-amber-400",border:"#f59e0b",dn:dSell};
 }
 
-function rn(){
-  $("notes").innerHTML=N.length
-    ?N.map((n,i)=>'<li><span>'+esc(n)+'</span><button class="x" data-i="'+i+'" aria-label="Borrar nota">✕</button></li>').join("")
-    :'<li class="mu">Todavía no guardaste notas.</li>';
-}
-function sn(){try{localStorage.setItem("notas-ciclos",JSON.stringify(N))}catch(e){}rn()}
-$("svp").addEventListener("click",saveCurrentAdvice);
-$("sv").addEventListener("click",()=>{
-  if(!R||!R.reco){$("cpm").textContent="Primero hace falta un ciclo calculado.";return}
-  const t0=Math.floor(Date.now()/DAY)*DAY,r=R.reco;
-  N.unshift(fd(t0)+" "+($("tk").value||"Sin ticker")+": "+r.tag+". "+r.txt[0].toUpperCase()+r.txt.slice(1)+" "+r.np);
-  sn();$("cpm").textContent="Nota guardada.";
-});
-$("notes").addEventListener("click",e=>{const i=e.target.dataset.i;if(i!=null){N.splice(+i,1);sn()}});
-$("cp").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(N.join("\n"));$("cpm").textContent="Copiadas."}
-  catch(e){$("cpm").textContent="Este navegador no permite copiar desde acá. Seleccioná el texto a mano."}
-});
-rn();
 updPortBadge();
 
 // Zoom, desplazamiento y hover en el canvas principal y minimapa
@@ -2386,236 +2017,158 @@ $("zl").addEventListener("click",()=>mv(-.4));$("zr").addEventListener("click",(
 $("zf").addEventListener("click",()=>{if(P&&R){setVW(P[0].t,P[P.length-1].t);draw()}});
 $("zs").addEventListener("click",()=>{if(!P||!R)return;$("rf").value=iso(VW.a);$("rt").value=iso(VW.b);run()});
 
-// Gestión de historial y vista consolidada de Portafolio
-let H=[];try{H=JSON.parse(localStorage.getItem("historial-ciclos")||"[]")}catch(e){H=[]}
-function sh(){try{localStorage.setItem("historial-ciclos",JSON.stringify(H));return true}catch(e){return false}}
-function rh(){
-  rp();
-  $("hist").innerHTML=H.length
-    ?H.map((h,i)=>'<li><span><b class="font-display">'+esc(h.tk)+'</b>, guardado el '+fd(h.at)+', datos del '+fd(h.d[0][0]*DAY)+' al '+fd(h.d[h.d.length-1][0]*DAY)+(h.pk?', '+h.pk:(h.vd?', valle '+h.vd+', pico '+h.kd:''))+'</span><span class="bs"><button data-o="'+i+'">Abrir</button><button class="g" data-b="'+i+'">Borrar</button></span></li>').join("")
-    :'<li class="mu">Todavía no guardaste análisis. Cargá un CSV y tocá “Guardar análisis”.</li>';
-}
-$("sh").addEventListener("click",()=>{
-  if(!P)return;
-  const p={s:$("s").value,m:$("m").value,l:$("l").value,mc:$("mc").value,tol:$("tol").value,atol:$("atol").checked,dt:$("dt").checked,lg:$("lg").checked,rf:$("rf").value,rt:$("rt").value,gap:$("gap").value,ymin:$("ymin").value,md:$("md").value,bnd:$("bnd").value,cov:$("cov").value,wl:$("wl").value,hmx:$("hmx").value,nop:$("nop").value},u=R&&R.sum;
-  const tk=($("tk").value||"Sin ticker").trim();
-  const entry={tk,at:Math.floor(Date.now()/DAY)*DAY,d:P.map(x=>[x.t/DAY,x.v]),p,pk:u?u.pk:"",lib:R?(R.mode==="op"?opLib(R.op):R.A?mkLib(R.A,cfg()):null):null};
-  const exIdx=H.findIndex(x=>x.tk.trim().toUpperCase()===tk.toUpperCase());
-  if(exIdx>=0)H.splice(exIdx,1);
-  H.unshift(entry);
-  H=H.slice(0,20);
-  if(!sh()){H.shift();$("hm").textContent="No hay espacio en el navegador para guardar este análisis. Borrá alguno del historial e intentá de nuevo.";return}
-  rh();$("cpm").textContent="Análisis guardado en el historial.";$("hm").textContent="Análisis guardado en el historial.";
-});
-$("hist").addEventListener("click",e=>{
-  const o=e.target.dataset.o,b=e.target.dataset.b;
-  if(b!=null){H.splice(+b,1);sh();rh();return}
-  if(o==null)return;
-  const h=H[+o];$("tk").value=h.tk;$("tk").dataset.u="1";
-  Object.entries(h.p).forEach(([k,v])=>{const el=$(k);if(!el)return;if(el.type==="checkbox")el.checked=v;else el.value=v});
-  P=h.d.map(x=>({t:x[0]*DAY,v:x[1]}));VW=null;CAL=null;HL=null;SZ.pin.clear();SZ.hovYr=null;
-  $("msg").textContent=P.length+" registros desde "+fd(P[0].t)+" hasta "+fd(P[P.length-1].t)+". Análisis abierto desde el historial.";
-  run();view(1);
-});
-
-function mkLib(A,c){
-  const last=P[P.length-1].t;
-  const cl=A.VL.cl.concat(A.PK.cl).map(k=>{const r=k.bt.filter(x=>x.ret!=null).sort((a,b)=>a.ret-b.ret),n=r.length;
-    const holdD=k.kind==="v"&&k.nk?Math.round(md(k.nk.c.m-k.c.m)):null;
-    return{kd:k.kind,i:k.i,m:k.c.m,sd:k.c.sd,ws:c.mode==="win"?k.ws:null,we:c.mode==="win"?k.we:null,holdDays:holdD,acc:k.acc,n:k.n,base:k.base,ny:k.en.length,
-      avg:k.med!=null?k.med:k.avg,alpha:k.medAlpha,alphaRate:calcAlphaRate(k.medAlpha,holdD),mdd:k.medMdd,win:k.win,rn:k.rn,best:n?[r[n-1].yr,r[n-1].ret]:null,worst:n?[r[0].yr,r[0].ret]:null}});
-  return{mode:c.mode,last,cl};
-}
-
+let SORT={k:"dn",d:1},ROWS=[];
+const TKU=s=>s.trim().toUpperCase();
 function rp(){
-  const t0=Math.floor(Date.now()/DAY)*DAY,td=doy(t0),cur=new Date(t0).getUTCMonth(),MS=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
-  const mo=d=>new Date(Date.UTC(2001,0,0)+Math.round(d)*DAY).getUTCMonth();
-
-  // 1. Renderizar sección de Consejos de operación guardados (#pc)
-  const cpBtn=$("cpAdv");
-  if(cpBtn)cpBtn.hidden=C.length===0;
-  if(!C.length){
-    $("pc").innerHTML='<div class="sm mu">Todavía no guardaste consejos de operación. En la pestaña <b>Análisis</b>, tocá <b>+ Portafolio</b> en cualquier operación/ciclo o <b>Guardar consejo en Portafolio</b> abajo.</div>';
-  }else{
-    $("pc").innerHTML='<div class="adv-grid">'+C.map((it,idx)=>{
-      const st=evalAdviceStatus(it,td);
-      const hasHist=H.findIndex(h=>h.tk.trim().toUpperCase()===it.tk.trim().toUpperCase());
-      const aRate=it.alphaRate!=null?it.alphaRate:calcAlphaRate(it.alpha,it.holdDays);
-      return '<div class="adv-card" style="border-left-color:'+st.border+'">'+
-        '<div class="row" style="justify-content:space-between;align-items:flex-start">'+
-          '<div><span class="font-display font-extrabold text-base">'+esc(it.tk)+'</span> <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">· '+esc(it.label)+(it.holdDays?' ('+it.holdDays+'d)':'')+'</span></div>'+
-          '<div class="row" style="gap:4px">'+(hasHist>=0?'<button class="g sb" data-o="'+hasHist+'">Abrir</button>':'')+'<button class="g sb" data-deladv="'+idx+'" title="Quitar consejo del portafolio">Quitar</button></div>'+
-        '</div>'+
-        '<div class="row" style="justify-content:space-between">'+
-          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold '+st.cls+'">'+st.tag+'</span>'+
-          '<span class="text-[11px] text-slate-400 tabular-nums">Guardado '+fd(it.at)+'</span>'+
-        '</div>'+
-        '<div class="text-xs leading-relaxed text-slate-700 dark:text-slate-300" style="margin:2px 0">'+esc(it.txt)+'</div>'+
-        '<div style="border-top:1px solid var(--bd);padding-top:6px;margin-top:auto">'+
-          (it.buyStr&&it.buyStr!=="—"? '<div class="kv">Ventana compra<b>'+esc(it.buyStr)+'</b></div>':'')+
-          (it.sellStr&&it.sellStr!=="—"? '<div class="kv">Ventana venta<b>'+esc(it.sellStr)+'</b></div>':'')+
-          '<div class="kv">Fiabilidad ajustada<b class="'+((it.acc||0)>=.5?"ok":"no")+'">'+(it.acc==null?"s/d":pc(it.acc)+" ("+it.hits+"/"+it.n+" años)")+'</b></div>'+
-          (it.med!=null?'<div class="kv">Retorno típico / Alpha<b class="'+(it.med>0?"ok":"no")+'">'+(it.med*100).toFixed(1)+'% / '+(it.alpha!=null?spc(it.alpha):"s/d")+'</b></div>':'')+
-          (aRate!=null?'<div class="kv">Vel. Alpha (cada 30d)<b class="'+(aRate>=0?"ok":"no")+'">'+spc(aRate)+'/30d</b></div>':'')+
-          (it.mdd!=null?'<div class="kv">Drawdown máx. mediano<b class="no">'+(it.mdd*100).toFixed(1)+'%</b></div>':'')+
-          '<div class="kv">Serie analizada<b class="mu" style="font-weight:500">'+esc(it.span||"")+'</b></div>'+
-        '</div>'+
-      '</div>';
-    }).join("")+'</div>';
-  }
-
-  // 2. Unificar activos del historial (H) y consejos guardados (C) para el Mapa anual y Operaciones por fecha
-  const L=[],sk=[],seen={};
-  H.forEach((h,i)=>{const k=h.tk.trim().toUpperCase();if(seen[k])return;seen[k]=1;h.lib?L.push({h,i}):sk.push(k)});
-  const CByTk=new Map();
-  C.forEach(it=>{
-    const k=it.tk.trim().toUpperCase();
-    if(!CByTk.has(k))CByTk.set(k,[]);
-    CByTk.get(k).push(it);
-  });
-  CByTk.forEach((items,k)=>{
-    if(seen[k])return;
-    seen[k]=1;
-    const cl=[];
-    items.forEach((it,idx)=>{
-      if(it.buyM!=null){
-        cl.push({kd:"v",i:idx,m:it.buyM,sd:0,ws:it.buyWs,we:it.buyWe,holdDays:it.holdDays,acc:it.acc,n:it.n,base:it.base,avg:it.med,alpha:it.alpha,alphaRate:it.alphaRate,mdd:it.mdd,win:it.n?it.hits/it.n:null,rn:it.med!=null?it.n:0,best:it.best,worst:it.worst});
-      }
-      if(it.sellM!=null){
-        cl.push({kd:"p",i:idx,m:it.sellM,sd:0,ws:it.sellWs,we:it.sellWe,holdDays:null,acc:it.acc,n:it.n,base:it.base,avg:null,alpha:null,alphaRate:null,mdd:null,win:null,rn:0,best:null,worst:null});
-      }
-    });
-    L.push({h:{tk:items[0].tk,lib:{last:items[0].last||items[0].at,cl}},i:-1});
-  });
-
-  if(!L.length){$("pm").innerHTML='<div class="sm mu">'+(sk.length?"Hay análisis guardados antes de esta versión: abrilos y volvé a tocar “Guardar análisis”.":"Guardá un consejo de operación o un análisis para verlo acá.")+'</div>';$("pt").innerHTML="";return}
-  const rows=[];
+  const td=doy(Math.floor(Date.now()/DAY)*DAY),MS=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  const mo=d=>new Date(Date.UTC(2001,0,0)+Math.round(d)*DAY).getUTCMonth(),win=(a,b)=>a!=null&&b!=null?dd(a)+" – "+dd(b):"—";
+  const items=C;
+  ROWS=items.map(it=>{const st=evalAdviceStatus(it,td),n=it.kind==="o"?+it.key.split("|")[1]:it.i;
+    const rate=it.alphaRate!=null?it.alphaRate:calcAlphaRate(it.alpha,it.holdDays);
+    return{it,st,tk:TKU(it.tk),label:it.label||"Operación "+(it.i+1),dn:st.dn,buy:it.buyM,sell:it.sellM,acc:it.acc,med:it.med,alpha:it.alpha,rate,mdd:it.mdd,at:it.at,
+      tag:TKU(it.tk)+"|Compra "+((n||0)+1)+"|"+Math.round(it.buyM??it.sellM)}});
+  $("cpAdv").hidden=!C.length;
+  if(!ROWS.length){$("pm").innerHTML='<div class="sm mu">Guardá una operación desde Análisis (+ Portafolio) para verla acá.</div>';$("pt").innerHTML="";return}
+  const k=SORT.k;
+  ROWS.sort((a,b)=>a[k]==null?1:b[k]==null?-1:(k==="tk"?a.tk.localeCompare(b.tk):a[k]-b[k])*SORT.d);
+  const cur=new Date().getMonth();
   $("pm").innerHTML='<div class="tw"><div class="mg"><span></span>'+MS.map((m,i)=>'<span class="mh'+(i===cur?" cur":"")+'">'+m+'</span>').join("")+
-    L.map(o=>{const cells=Array.from({length:12},()=>"");
-      const allCl=o.h.lib.cl;
-      allCl.forEach(k=>{
-        const a=k.ws!=null?mo(k.ws):mo(k.m),b=k.ws!=null?mo(k.we):a,v=k.kd==="v";
-        for(let j=a;;j=(j+1)%12){cells[j]+='<i class="bd '+(v?"c":"v")+'" title="'+(v?"Compra ":"Venta ")+(k.i+1)+", fiabilidad "+(k.acc==null?"s/d":pc(k.acc))+'">'+(v?"C":"V")+"</i>";if(j===b)break}
-        let holdD=k.holdDays;
-        if(v&&holdD==null){
-          if(o.h.lib.mode==="op"){
-            const pair=allCl.find(x=>x.kd==="p"&&x.i===k.i);
-            if(pair)holdD=Math.round(md(pair.m-k.m,365));
-          }else{
-            const pks=allCl.filter(x=>x.kd==="p").sort((x,y)=>md(x.m-k.m)-md(y.m-k.m));
-            if(pks[0])holdD=Math.round(md(pks[0].m-k.m));
-          }
-        }
-        const aRate=v?calcAlphaRate(k.alpha,holdD):null;
-        const tagKey=o.h.tk.trim().toUpperCase()+"|"+(v?"Compra ":"Venta ")+(k.i+1)+"|"+Math.round(k.m);
-        rows.push({tk:o.h.tk,k,holdD,aRate,tagKey,dn:md((k.ws!=null?k.ws:k.m)-td)});
-      });
-      const openBtn=o.i>=0?' <button class="g sb" data-o="'+o.i+'">Abrir</button>':'';
-      return'<span><b class="font-display">'+esc(o.h.tk)+'</b>'+openBtn+'<br><span class="sm mu">datos hasta '+fd(o.h.lib.last)+"</span></span>"+cells.map((c,i)=>'<span class="mcell'+(i===cur?" cur":"")+'">'+c+"</span>").join("");
-    }).join("")+'</div></div>';
-  rows.sort((a,b)=>a.dn-b.dn);
-  $("pt").innerHTML='<div class="tw"><table><thead><tr><th>Empresa</th><th>Acción</th><th>Fecha típica</th><th>Faltan</th><th>Fiabilidad</th><th>Retorno típico</th><th>Alpha</th><th title="Promedio de Alpha generado por cada 30 días de duración de la operación">Alpha / 30d</th><th>Rendimiento</th><th>DD máx.</th><th>Mejor año</th><th>Peor año</th></tr></thead><tbody>'+
-    rows.map(r=>{
-      const k=r.k,v=k.kd==="v";
-      const autoTier=autoPerfTier(r.aRate);
-      const manualTier=TAGS[r.tagKey]||null;
-      const activeTier=manualTier||autoTier||"";
-      const selCls=activeTier&&PERF_META[activeTier]?PERF_META[activeTier].cls:"t-none";
-      const titleTip=manualTier?"Editado manualmente"+(autoTier?" (Sugerido: "+PERF_META[autoTier].label+")":""):"Clasificación automática según Alpha/30d (clic para modificar)";
-      const rateCell=v&&r.aRate!=null
-        ?'<td class="'+(r.aRate>=0?"ok":"no")+'" title="'+(r.aRate/30*100).toFixed(2)+'% por día en '+r.holdD+' días"><b>'+spc(r.aRate)+'/30d</b> <span class="mu">('+r.holdD+'d)</span></td>'
-        :'<td class="mu">—</td>';
-      const tagCell='<td><select class="tag-sel '+selCls+'" data-tagkey="'+esc(r.tagKey)+'" data-autotier="'+(autoTier||"")+'" title="'+esc(titleTip)+'">'+
-        (!activeTier?'<option value="" selected>Sin definir</option>':'')+
-        '<option value="alto"'+(activeTier==="alto"?' selected':'')+'>Alto rendimiento'+(manualTier==="alto"?' ✎':'')+'</option>'+
-        '<option value="medio"'+(activeTier==="medio"?' selected':'')+'>Medio rendimiento'+(manualTier==="medio"?' ✎':'')+'</option>'+
-        '<option value="bajo"'+(activeTier==="bajo"?' selected':'')+'>Bajo rendimiento'+(manualTier==="bajo"?' ✎':'')+'</option>'+
-        (manualTier&&autoTier?'<option value="__auto__">↺ Auto ('+PERF_META[autoTier].label.split(" ")[0]+')</option>':'')+
-      '</select></td>';
-      return"<tr><td><b class='font-display'>"+esc(r.tk)+"</b></td><td><span class='px-2 py-0.5 rounded-md text-xs font-semibold "+(v?"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400":"bg-amber-500/15 text-amber-600 dark:text-amber-400")+"'>"+(v?"Compra ":"Venta ")+(k.i+1)+"</span></td><td>"+(k.ws!=null?dd(k.ws)+" – "+dd(k.we):dd(k.m)+" ±"+Math.round(k.sd)+" d")+"</td><td>"+Math.round(r.dn)+' días</td><td class="'+(k.acc>=.5?"ok":"no")+'"><b>'+(k.acc==null?"s/d":pc(k.acc)+"</b> ("+k.n+" años"+(k.base!=null?", azar "+pc(k.base):"")+")")+"</td>"+
-      (v&&k.rn?'<td class="'+(k.avg>0?"ok":"no")+'"><b>'+(k.avg*100).toFixed(1)+"%</b>"+(k.win!=null?", ganó "+pc(k.win):"")+'</td><td class="'+((k.alpha||0)>=0?"ok":"no")+'">'+(k.alpha==null?"s/d":spc(k.alpha))+'</td>'+rateCell+tagCell+'<td class="no">'+(k.mdd==null?"s/d":(k.mdd*100).toFixed(1)+"%")+'</td><td class="ok">'+(k.best?(k.best[1]*100).toFixed(0)+"% ("+k.best[0]+")":"—")+'</td><td class="no">'+(k.worst?(k.worst[1]*100).toFixed(0)+"% ("+k.worst[0]+")":"—")+"</td>":'<td colspan="2" class="mu">'+(v?"sin datos":"—")+"</td>"+rateCell+tagCell+'<td colspan="3" class="mu">—</td>')+"</tr>";
-    }).join("")+"</tbody></table></div>"+
-    (sk.length?'<div class="sm mu" style="margin-top:8px">Sin resumen (guardados antes de esta versión): '+sk.map(esc).join(", ")+".</div>":"");
+    [...new Set(ROWS.map(r=>r.tk))].sort().map(t=>{const c=Array(12).fill("");
+      ROWS.filter(r=>r.tk===t).forEach(({it,label})=>[["c","C",it.buyM,it.buyWs,it.buyWe],["v","V",it.sellM,it.sellWs,it.sellWe]].forEach(([cl,l,m,s,e])=>{
+        if(m==null)return;const b=mo(s??m),z=mo(e??m);for(let j=b;;j=(j+1)%12){c[j]+='<i class="bd '+cl+'" title="'+esc(label)+'">'+l+'</i>';if(j===z)break}}));
+      return '<span><b class="font-display">'+esc(t)+'</b></span>'+c.map((x,i)=>'<span class="mcell'+(i===cur?" cur":"")+'">'+x+'</span>').join("")}).join("")+'</div></div>';
+  const th=(key,t)=>'<th data-sort="'+key+'" style="cursor:pointer" title="Ordenar">'+t+(SORT.k===key?(SORT.d>0?" ▲":" ▼"):" ↕")+'</th>';
+  const num=(v,f)=>v==null?'<td class="mu">—</td>':'<td class="'+(v>=0?"ok":"no")+'">'+f(v)+'</td>';
+  $("pt").innerHTML='<div class="tw"><table><thead><tr>'+th("tk","Empresa")+'<th>Operación</th>'+th("buy","Compra")+th("sell","Venta")+th("dn","Estado")+th("acc","Fiabilidad")+th("med","Retorno")+th("alpha","Alpha")+th("rate","Alpha/30d")+th("mdd","Drawdown")+th("at","Guardada")+'<th>Rendimiento</th><th></th></tr></thead><tbody>'+
+    ROWS.map((r,i)=>{const it=r.it,auto=autoPerfTier(r.rate),act=TAGS[r.tag]||auto||"";
+      return '<tr><td><b class="font-display">'+esc(r.tk)+'</b></td><td>'+esc(r.label)+(it.holdDays?" ("+it.holdDays+"d)":"")+'</td><td>'+win(it.buyWs,it.buyWe)+'</td><td>'+win(it.sellWs,it.sellWe)+'</td><td><span class="px-2 py-0.5 rounded-md text-xs font-semibold '+r.st.cls+'">'+r.st.tag+'</span></td>'+
+      num(r.acc,pc)+num(r.med,v=>(v*100).toFixed(1)+"%")+num(r.alpha,spc)+num(r.rate,spc)+num(r.mdd,v=>(v*100).toFixed(1)+"%")+'<td class="mu">'+fd(r.at)+'</td>'+
+      '<td><select class="tag-sel '+(PERF_META[act]?PERF_META[act].cls:"t-none")+'" data-tagkey="'+esc(r.tag)+'"><option value="">'+(auto?"Auto":"Sin definir")+'</option>'+["alto","medio","bajo"].map(v=>'<option value="'+v+'"'+(act===v?" selected":"")+'>'+PERF_META[v].label+'</option>').join("")+'</select></td>'+
+      '<td style="white-space:nowrap"><button class="g sb" data-abrir="'+i+'">Abrir</button> <button class="g sb" data-delop="'+i+'" title="Eliminar operación">✕</button></td></tr>'}).join("")+'</tbody></table></div>';
 }
-
+function openOp(it){
+  const s=it.snap,d=s&&DS[s.sid];
+  if(!d){$("cpm").textContent="Esta operación no tiene gráficos guardados. Volvé a guardarla desde Análisis.";return}
+  $("tk").value=it.tk;$("tk").dataset.u="1";
+  Object.entries(s.p).forEach(([k,v])=>{const el=$(k);if(!el)return;if(el.type==="checkbox")el.checked=v;else el.value=v});
+  P=d.map(x=>({t:x[0]*DAY,v:x[1]}));CAL=null;CUST=s.cust.map(x=>({...x}));CUST_OPEN=false;
+  VW=s.vw?{...s.vw}:null;SZ.pin.clear();s.years.forEach(y=>SZ.pin.add(y));SZ.hovYr=null;HL=s.hl?{...s.hl,pin:true}:null;
+  $("msg").textContent=P.length+" registros. Operación guardada el "+fd(it.at)+", con los datos de ese momento.";
+  view(1);run();
+}
 $("pg3").addEventListener("change",e=>{
-  const sel=e.target.closest(".tag-sel");
-  if(!sel)return;
-  const key=sel.dataset.tagkey,val=sel.value;
-  if(val==="__auto__"||val===""){
-    delete TAGS[key];
-  }else{
-    TAGS[key]=val;
-  }
-  saveTags();
-  rp();
+  const s=e.target.closest(".tag-sel");if(!s)return;
+  if(s.value)TAGS[s.dataset.tagkey]=s.value;else delete TAGS[s.dataset.tagkey];
+  saveTags();rp();
 });
-
 $("pg3").addEventListener("click",e=>{
-  const del=e.target.closest("[data-deladv]");
-  if(del){
-    C.splice(+del.dataset.deladv,1);
-    saveC();rp();
-    if(R){if(R.mode==="op")opSide(R.op,cfg());else side(R.A,cfg())}
-    return;
-  }
-  if(e.target.id==="cpAdv"){
-    const lines=C.map(it=>`${it.tk} · ${it.label}: ${it.txt} | Fiabilidad: ${it.acc==null?"s/d":pc(it.acc)}`);
-    navigator.clipboard?.writeText(lines.join("\n")).then(()=>{$("cpm").textContent="Consejos copiados."}).catch(()=>{});
-    return;
-  }
-  const o=e.target.dataset.o;
-  if(o!=null){const b=$("hist").querySelector('[data-o="'+o+'"]');if(b)b.click()}
+  const th=e.target.closest("[data-sort]");
+  if(th){const k=th.dataset.sort;SORT={k,d:SORT.k===k?-SORT.d:["tk","dn","buy","sell"].includes(k)?1:-1};rp();return}
+  const a=e.target.dataset.abrir;if(a!=null){openOp(ROWS[a].it);return}
+  const b=e.target.closest("[data-delop]");
+  if(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="¿Eliminar?";return}
+    const it=ROWS[b.dataset.delop].it;
+    C=C.filter(c=>c!==it);    saveC();gcDS();rp();if(R)opSide(R.op,cfg());return}
+  if(e.target.id==="cpAdv")navigator.clipboard?.writeText(C.map(it=>`${it.tk} · ${it.label}: ${it.txt} | Fiabilidad: ${it.acc==null?"s/d":pc(it.acc)}`).join("\n")).then(()=>{$("cpm").textContent="Operaciones copiadas."}).catch(()=>{});
 });
-
+// ===== Simulación de portafolio =====
+let SIM={sel:new Map(),init:false};
+const simOk=it=>Array.isArray(it.yrs)&&it.yrs.length>0;
+const p1=v=>(v*100).toFixed(1)+"%";
+const money=v=>"$"+Math.round(v).toLocaleString("es-AR");
+function simRender(){
+  if(!SIM.init){C.forEach(it=>{if(simOk(it))SIM.sel.set(it.id,0)});const n=SIM.sel.size;SIM.sel.forEach((_,k)=>SIM.sel.set(k,n?Math.round(100/n*10)/10:0));SIM.init=true}
+  if(!C.length){$("simPick").innerHTML='<div class="sm mu">Guardá operaciones desde Análisis (+ Portafolio) para simularlas acá.</div>';$("simOcc").innerHTML="";$("simRes").innerHTML="";return}
+  $("simPick").innerHTML='<div class="tw"><table><thead><tr><th></th><th>Empresa</th><th>Operación</th><th>Tenencia</th><th>Peso %</th></tr></thead><tbody>'+
+    C.map(it=>{const ok=simOk(it),on=ok&&SIM.sel.has(it.id);
+      return '<tr'+(ok?'':' class="mu"')+'><td><input type="checkbox" data-simsel="'+it.id+'"'+(on?' checked':'')+(ok?'':' disabled')+'></td>'+
+      '<td><b>'+esc(it.tk)+'</b></td><td>'+esc(it.label)+'</td><td>'+(it.holdDays?it.holdDays+' días':'—')+
+      (ok?'':' <span class="sm">(sin datos anuales: volvé a guardarla)</span>')+'</td>'+
+      '<td><input type="number" data-simw="'+it.id+'" value="'+(on?SIM.sel.get(it.id):'')+'" min="0" max="100" step="0.5" style="width:70px"'+(on?'':' disabled')+'></td></tr>'}).join("")+
+    '</tbody></table></div>';
+  simCompute();
+}
+function simCompute(){
+  const cap=Math.max(0,+$("simCap").value||0),mode=$("simMode").value;
+  const sel=C.filter(it=>SIM.sel.has(it.id)&&simOk(it));
+  simOccupancy(sel);
+  if(!sel.length){$("simRes").innerHTML='<div class="sm mu">Elegí al menos una operación con datos anuales.</div>';return}
+  const W=it=>(SIM.sel.get(it.id)||0)/100;
+  const totW=sel.reduce((s,it)=>s+W(it),0);
+  const y0=Math.min(...sel.flatMap(it=>it.yrs.map(r=>r.yr))),y1=Math.max(...sel.flatMap(it=>it.yrs.map(r=>r.yr)));
+  const rows=[];let eq=cap;
+  for(let y=y0;y<=y1;y++){
+    const act=sel.map(it=>({it,r:it.yrs.find(r=>r.yr===y)})).filter(x=>x.r);
+    let ret=0;const used=[],skipped=[];
+    if(mode==="sim"){
+      act.forEach(({it,r})=>{ret+=W(it)*r.ret;used.push(it.tk+" "+p1(r.ret))});
+    }else{
+      let busy=-Infinity,K=1;
+      act.slice().sort((a,b)=>a.r.b-b.r.b).forEach(({it,r})=>{
+        if(r.b>=busy){K*=1+r.ret;busy=r.b+r.h;used.push(it.tk+" "+p1(r.ret))}
+        else skipped.push(it.tk);
+      });
+      ret=K-1;
+    }
+    eq*=1+ret;
+    rows.push({y,ret,eq,used,skipped});
+  }
+  const nY=rows.length,total=cap?eq/cap-1:0,cagr=cap&&nY?Math.pow(eq/cap,1/nY)-1:0;
+  const best=rows.reduce((a,b)=>b.ret>a.ret?b:a),worst=rows.reduce((a,b)=>b.ret<a.ret?b:a);
+  const pos=rows.filter(r=>r.ret>0).length;
+  let pk=cap,mdd=0;rows.forEach(r=>{pk=Math.max(pk,r.eq);mdd=Math.min(mdd,r.eq/pk-1)});
+  const kv=(k,v,c)=>'<div class="kv">'+k+'<b class="'+(c||"")+'">'+v+'</b></div>';
+  const cls=v=>v>=0?"ok":"no";
+  const pts=(()=>{const vals=[cap,...rows.map(r=>r.eq)],mn=Math.min(...vals),mx=Math.max(...vals),rg=(mx-mn)||1,n=rows.length;
+    const pt=rows.map((r,i)=>{const x=n>1?10+i/(n-1)*580:300,yy=150-(r.eq-mn)/rg*130;return x.toFixed(1)+","+yy.toFixed(1)}).join(" ");
+    const yb=150-(cap-mn)/rg*130;
+    return '<svg viewBox="0 0 600 170" style="width:100%;height:180px"><line x1="10" x2="590" y1="'+yb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="var(--bd)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.2" points="'+pt+'"/></svg>'})();
+  const opsRows=sel.map(it=>{const rs=it.yrs.map(r=>r.ret),avg=rs.reduce((s,x)=>s+x,0)/rs.length,pp=rs.filter(x=>x>0).length/rs.length;
+    return '<tr><td><b>'+esc(it.tk)+'</b> '+esc(it.label)+'</td><td>'+(mode==="sim"?(W(it)*100).toFixed(1)+"%":"100%")+'</td><td>'+rs.length+'</td><td class="'+cls(avg)+'">'+p1(avg)+'</td><td>'+Math.round(pp*100)+'%</td></tr>'}).join("");
+  $("simRes").innerHTML=
+    '<div class="row" style="flex-wrap:wrap;gap:18px;align-items:flex-start">'+
+      '<div style="min-width:240px;flex:1">'+kv("Capital final",money(eq),cls(eq-cap))+kv("Rendimiento total",p1(total),cls(total))+kv("CAGR (anual)",p1(cagr),cls(cagr))+
+      kv("Mejor año",p1(best.ret)+" ("+best.y+")","ok")+kv("Peor año",p1(worst.ret)+" ("+worst.y+")",worst.ret>=0?"ok":"no")+
+      kv("Años positivos",pos+" de "+nY)+kv("Caída máx. del capital",p1(mdd),"no")+
+      (mode==="sim"&&totW<1?kv("Capital en efectivo",""+Math.round((1-totW)*100)+"% (sin rendimiento)"):"")+'</div>'+
+      '<div style="flex:2;min-width:280px">'+pts+'</div></div>'+
+    '<div class="tw" style="margin-top:12px"><table><thead><tr><th>Año</th><th>Rendimiento</th><th>Capital al cierre</th><th style="text-align:left">Operaciones</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td>'+r.y+'</td><td class="'+cls(r.ret)+'"><b>'+p1(r.ret)+'</b></td><td>'+money(r.eq)+'</td><td style="text-align:left" class="sm">'+(r.used.join(", ")||'<span class="mu">Sin operaciones (efectivo)</span>')+(r.skipped.length?' <span class="mu">· omitidas por solaparse: '+esc(r.skipped.join(", "))+'</span>':'')+'</td></tr>').join("")+
+    '</tbody></table></div>'+
+    '<div class="tw" style="margin-top:12px"><table><thead><tr><th>Operación</th><th>Peso</th><th>Años con datos</th><th>Retorno promedio</th><th>Años ganadores</th></tr></thead><tbody>'+opsRows+'</tbody></table></div>';
+}
+function simOccupancy(sel){
+  if(!sel.length){$("simOcc").innerHTML='<div class="sm mu">Sin operaciones seleccionadas.</div>';return}
+  const MS=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],mid=m=>Math.round(m*30.4+15);
+  const W=it=>(SIM.sel.get(it.id)||0)/100;
+  const info=sel.map(it=>({it,b:med(it.yrs.map(r=>r.b)),h:med(it.yrs.map(r=>r.h))}));
+  const active=(x,d)=>{const e=(x.b+x.h)%365,b=x.b%365;return b<=e?(d>=b&&d<=e):(d>=b||d<=e)};
+  const cells=MS.map((_,m)=>{const d=mid(m);let inv=0;info.forEach(x=>{if(active(x,d))inv+=W(x.it)});return inv});
+  const occ=(p,c)=>'<span class="sm" style="display:inline-block;min-width:52px;padding:4px 0;border-radius:6px;text-align:center;background:rgba(79,70,229,'+Math.min(.9,.12+p*.85).toFixed(2)+');color:'+(p>.5?'#fff':'inherit')+'">'+Math.round(p*100)+'%</span>';
+  $("simOcc").innerHTML='<div class="tw"><table><thead><tr><th>Operación</th>'+MS.map(m=>'<th style="text-align:center">'+m+'</th>').join("")+'</tr></thead><tbody>'+
+    info.map(x=>'<tr><td><b>'+esc(x.it.tk)+'</b> '+esc(x.it.label)+'</td>'+MS.map((_,m)=>'<td style="text-align:center">'+(active(x,mid(m))?'<span style="color:var(--ac)">●</span>':'')+'</td>').join("")+'</tr>').join("")+
+    '<tr><td><b>Capital invertido</b></td>'+cells.map(c=>'<td style="text-align:center">'+occ(c,c)+'</td>').join("")+'</tr></tbody></table></div>'+
+    '<div class="sm mu" style="margin-top:6px">El porcentaje indica cuánto del capital está en operaciones ese mes, usando las fechas típicas de cada operación (mediana de los años).</div>';
+}
+$("simCap").addEventListener("change",simCompute);
+$("simMode").addEventListener("change",simCompute);
+$("pg4").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.simsel!=null){
+    if(t.checked){const n=SIM.sel.size+1;SIM.sel.set(t.dataset.simsel,Math.round(100/n*10)/10)}else SIM.sel.delete(t.dataset.simsel);
+    simRender();return}
+  if(t.dataset.simw!=null){SIM.sel.set(t.dataset.simw,Math.max(0,+t.value||0));simCompute()}
+});
 function view(n){
-  [1,2,3].forEach(i=>{$("pg"+i).hidden=n!==i;$("n"+i).classList.toggle("on",n===i)});
+  [1,3,4].forEach(i=>{$("pg"+i).hidden=n!==i;$("n"+i).classList.toggle("on",n===i)});
   if(n===1&&P&&R)draw();
   if(n===3)rp();
+  if(n===4)simRender();
 }
 $("n1").addEventListener("click",()=>view(1));
-$("n2").addEventListener("click",()=>view(2));
 $("n3").addEventListener("click",()=>view(3));
+$("n4").addEventListener("click",()=>view(4));
 
-// Búsqueda automática de la mejor fiabilidad penalizada sobre el azar
-let SR=null;
-function opt(){
-  if(!P)return;
-  if($("md").value==="op"){
-    $("ovb").innerHTML='<div class="sm mu">En modo Operaciones las fechas y tenencias ya se optimizan automáticamente año tras año con ajuste por riesgo, drawdown y recencia.</div>';
-    $("ov").hidden=false;return;
-  }
-  const c0=cfg(),B={1:prep(true),0:prep(false)},res={v:[],p:[]},seen={v:{},p:{}};
-  for(const dt of[1,0])for(const l of[15,25,40])for(const mc of[2,3])for(const gap of[15,30,45,60])for(const ymin of[3,4,5]){
-    const A=analyze(B[dt],{...c0,l:l/100,mc,gap,ymin});
-    for(const kd of["v","p"]){
-      const cl=(kd==="v"?A.VL:A.PK).cl,n=cl.reduce((s,k)=>s+k.n,0);
-      if(n<6)continue;
-      const accW=cl.reduce((s,k)=>s+(k.acc||0)*k.n,0)/n;
-      const rawW=cl.reduce((s,k)=>s+(k.rawAcc||0)*k.n,0)/n;
-      const sg=cl.map(k=>Math.round(k.c.m)).join()+"|"+accW.toFixed(3)+"|"+n;if(seen[kd][sg])continue;seen[kd][sg]=1;
-      const bs=cl.reduce((a,k)=>a+(k.base||0.35)*k.n,0)/n;
-      res[kd].push({acc:accW,raw:rawW,base:bs,edge:accW-bs,n,g:cl.length,dt,l,mc,gap,ymin});
-    }
-  }
-  for(const kd in res){res[kd].sort((a,b)=>b.acc-a.acc||b.edge-a.edge||b.n-a.n);res[kd].splice(6)}
-  SR=res;
-  const row=(kd,r,i)=>'<tr><td class="'+(r.acc>=.5?"ok":"no")+'"><b>'+pc(r.acc)+'</b> (bruta '+pc(r.raw)+(r.base?', azar '+pc(r.base):'')+')</td><td>'+r.n+'</td><td>'+r.g+'</td><td style="text-align:left">Grande desde '+r.l+'%, '+(r.mc==3?"solo grandes":"medianos y grandes")+', agrupar '+r.gap+' días, mín. '+r.ymin+' años, '+(r.dt?"quitando tendencia":"sin quitar tendencia")+'</td><td><button data-k="'+kd+'" data-i="'+i+'">Aplicar</button></td></tr>';
-  const tb=(t,a,kd)=>'<h3>'+t+'</h3>'+(a.length?'<div class="tw"><table><thead><tr><th>Fiabilidad ajustada</th><th>Evaluaciones</th><th>Grupos</th><th style="text-align:left">Combinación</th><th></th></tr></thead><tbody>'+a.map((r,i)=>row(kd,r,i)).join("")+'</tbody></table></div>':'<div class="sm mu">Ninguna combinación llega a 6 evaluaciones.</div>');
-  $("ovb").innerHTML=tb("Valles, para comprar",res.v,"v")+tb("Picos, para vender",res.p,"p");
-  $("ov").hidden=false;
-}
-$("opt").addEventListener("click",opt);
-$("ovx").addEventListener("click",()=>{$("ov").hidden=true});
-$("ov").addEventListener("click",e=>{if(e.target===$("ov"))$("ov").hidden=true});
-$("ovb").addEventListener("click",e=>{
-  const k=e.target.dataset.k;if(!k)return;
-  const r=SR[k][+e.target.dataset.i];
-  $("l").value=r.l;$("mc").value=r.mc;$("gap").value=r.gap;$("ymin").value=r.ymin;$("dt").checked=!!r.dt;
-  $("ov").hidden=true;run();
-});
-
-rh();
 if(window.lucide)lucide.createIcons();
 // Cargar serie sintética de ejemplo al iniciar para que la vista previa sea interactiva de inmediato
 load(demo(),". Datos sintéticos de ejemplo.");
